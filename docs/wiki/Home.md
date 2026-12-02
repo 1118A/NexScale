@@ -1,6 +1,6 @@
-# Boardupscale Wiki
+# NexScale Wiki
 
-Welcome to the official Boardupscale documentation — the **free, open-source alternative to Jira**.
+Welcome to the official NexScale documentation — the **free, open-source alternative to Jira**.
 
 ---
 
@@ -68,9 +68,9 @@ Welcome to the official Boardupscale documentation — the **free, open-source a
 | [Development Setup](Development-Setup) | Local dev with hot reload |
 | [Architecture](Architecture) | System design and service overview |
 | [API Reference](API-Reference) | REST API docs and authentication |
-| [MCP Server](MCP-Server) | Using Boardupscale from Claude Code / Cursor |
+| [MCP Server](MCP-Server) | Using NexScale from Claude Code / Cursor |
 | [Contributing](Contributing) | How to submit issues and pull requests |
 
 ---
 
-> **Need help?** Open a [Discussion](https://github.com/codeupscale/boardupscale/discussions) — we're happy to help.
+> **Need help?** Open a [Discussion](https://github.com/1118A/NexScale/discussions) — we're happy to help.

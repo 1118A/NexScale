@@ -428,7 +428,7 @@ export class GithubService {
   // ── GitHub Webhook Management (auto-register/delete) ──
 
   /**
-   * Get the public webhook URL for this BoardUpscale instance.
+   * Get the public webhook URL for this NexScale instance.
    */
   private getWebhookUrl(): string {
     const frontendUrl = this.configService.get<string>('app.frontendUrl') || '';

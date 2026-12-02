@@ -24,7 +24,7 @@ export class McpTokenGuard implements CanActivate {
     const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
 
     if (!token.startsWith(MCP_TOKEN_PREFIX)) {
-      throw new UnauthorizedException('A Boardupscale MCP token is required');
+      throw new UnauthorizedException('A NexScale MCP token is required');
     }
 
     const key = await this.apiKeysService.validate(token);

@@ -584,7 +584,7 @@ export class AuthService {
     // Store secret temporarily (not enabled yet until confirmed)
     await this.usersService.update(userId, { twoFaSecret: secret } as any);
 
-    const appName = this.configService.get<string>('app.name') || 'Boardupscale';
+    const appName = this.configService.get<string>('app.name') || 'NexScale';
     const otpauthUrl = generateURI({ secret, issuer: appName, label: user.email });
     const qrCodeUrl = await QRCode.toDataURL(otpauthUrl);
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Boardupscale — Manual update script
+# NexScale — Manual update script
 # Images are now built by GitHub Actions and pushed to GHCR.
 # This script pulls the latest images and restarts services.
 # Usage: bash deploy/update.sh [image-tag]   (tag defaults to "main")

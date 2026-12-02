@@ -110,7 +110,7 @@ export class Issue {
 
   /**
    * Original Jira issue key (e.g. 'PROJ-123').
-   * Populated during Jira imports; NULL for native Boardupscale issues.
+   * Populated during Jira imports; NULL for native NexScale issues.
    * Used by the upsert logic to make imports idempotent.
    */
   @Column({ name: 'jira_key', type: 'varchar', length: 100, nullable: true })
@@ -119,7 +119,7 @@ export class Issue {
   /**
    * Fields that have been manually edited by a user after a Jira import.
    * The migration worker honours this list and skips overwriting these fields
-   * on re-migration, preserving intentional changes made inside Boardupscale.
+   * on re-migration, preserving intentional changes made inside NexScale.
    * Example values: ['title', 'description', 'priority', 'assignee_id']
    */
   @Column({ name: 'locked_fields', type: 'text', array: true, default: () => `'{}'` })

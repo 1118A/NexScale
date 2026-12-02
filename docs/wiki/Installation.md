@@ -1,6 +1,6 @@
 # Installation
 
-Boardupscale runs entirely in Docker. A single command starts all services.
+NexScale runs entirely in Docker. A single command starts all services.
 
 ## Requirements
 
@@ -15,8 +15,8 @@ Boardupscale runs entirely in Docker. A single command starts all services.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/codeupscale/boardupscale.git
-cd boardupscale
+git clone https://github.com/1118A/NexScale.git
+cd nexscale
 
 # 2. Configure environment
 cp .env.example .env

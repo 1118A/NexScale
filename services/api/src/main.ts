@@ -36,7 +36,7 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   const config = new DocumentBuilder()
-    .setTitle('Boardupscale API')
+    .setTitle('NexScale API')
     .setDescription('Project management platform API')
     .setVersion('1.0')
     .addBearerAuth(
@@ -66,7 +66,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 4000;
   await app.listen(port);
-  console.log(`Boardupscale API running on port ${port}`);
+  console.log(`NexScale API running on port ${port}`);
 }
 
 bootstrap();

@@ -106,12 +106,12 @@ export class StartMigrationDto {
   @IsOptional()
   selectedMemberIds?: string[];
 
-  @ApiPropertyOptional({ description: 'Jira status name → Boardupscale status name mapping' })
+  @ApiPropertyOptional({ description: 'Jira status name → NexScale status name mapping' })
   @IsObject()
   @IsOptional()
   statusMapping?: Record<string, string>;
 
-  @ApiPropertyOptional({ description: 'Jira role name → Boardupscale role name mapping' })
+  @ApiPropertyOptional({ description: 'Jira role name → NexScale role name mapping' })
   @IsObject()
   @IsOptional()
   roleMapping?: Record<string, string>;

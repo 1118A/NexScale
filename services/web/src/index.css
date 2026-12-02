@@ -648,14 +648,14 @@ body {
   background: hsl(var(--card));
 }
 
-/* ── Logo "upscale" gradient text ── */
-.logo-upscale-text {
+/* ── Logo "scale" gradient text ── */
+.logo-nexscale-text {
   background: linear-gradient(135deg, var(--plasma-stop-1) 0%, var(--plasma-stop-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.dark .logo-upscale-text {
+.dark .logo-nexscale-text {
   background: linear-gradient(135deg, oklch(0.72 0.22 300) 0%, oklch(0.65 0.28 335) 60%, oklch(0.68 0.24 358) 100%);
   -webkit-background-clip: text;
   background-clip: text;

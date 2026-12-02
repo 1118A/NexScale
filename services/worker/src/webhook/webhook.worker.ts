@@ -51,15 +51,15 @@ export function createWebhookWorker(pool: Pool): Worker {
       // Build headers
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
-        'User-Agent': 'Boardupscale-Webhook/1.0',
-        'X-Boardupscale-Event': data.eventType,
-        'X-Boardupscale-Delivery-Id': data.deliveryId,
+        'User-Agent': 'NexScale-Webhook/1.0',
+        'X-NexScale-Event': data.eventType,
+        'X-NexScale-Delivery-Id': data.deliveryId,
         ...data.headers,
       };
 
       // Add HMAC signature if a secret is configured
       if (data.secret) {
-        headers['X-Boardupscale-Signature'] = computeSignature(
+        headers['X-NexScale-Signature'] = computeSignature(
           data.secret,
           bodyString,
         );

@@ -38,7 +38,7 @@ export interface MigrationResultSummary {
     name: string;
     issueCount: number;
     status: 'success' | 'partial' | 'failed';
-    boardupscaleProjectId?: string;
+    nexscaleProjectId?: string;
   }>;
   totalMigrated: number;
   totalFailed: number;
@@ -48,7 +48,7 @@ export interface MigrationResultSummary {
 }
 
 /**
- * Durable record of a Jira → Boardupscale migration run.
+ * Durable record of a Jira → NexScale migration run.
  *
  * Tracks per-phase progress to support resume-on-failure semantics.
  * Redis holds real-time counters for polling; this table is the permanent
@@ -98,11 +98,11 @@ export class JiraMigrationRun {
   @Column({ name: 'selected_projects', type: 'jsonb', nullable: true })
   selectedProjects: SelectedProject[] | null;
 
-  /** Jira status → Boardupscale status mapping, e.g. { "To Do": "TODO" } */
+  /** Jira status → NexScale status mapping, e.g. { "To Do": "TODO" } */
   @Column({ name: 'status_mapping', type: 'jsonb', nullable: true })
   statusMapping: Record<string, string> | null;
 
-  /** Jira role → Boardupscale role mapping, e.g. { "Project Lead": "admin" } */
+  /** Jira role → NexScale role mapping, e.g. { "Project Lead": "admin" } */
   @Column({ name: 'role_mapping', type: 'jsonb', nullable: true })
   roleMapping: Record<string, string> | null;
 

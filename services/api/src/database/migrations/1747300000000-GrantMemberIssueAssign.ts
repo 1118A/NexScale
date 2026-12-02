@@ -5,7 +5,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *
  * The original SeedData migration only granted Member:
  *   issue IN ('create', 'read', 'update')
- * The CSV spec (BoardUpscale_Roles_Permissions_v3.csv) grants `issue:assign`
+ * The CSV spec (NexScale_Roles_Permissions_v3.csv) grants `issue:assign`
  * to Owner ✅ / Admin ✅ / Member ✅ / Viewer ❌.
  *
  * The `issue:assign` permission row already exists in the `permissions` table

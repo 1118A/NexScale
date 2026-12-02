@@ -73,7 +73,7 @@ export class JiraImportJob {
   @Column({ name: 'error_log', type: 'jsonb', nullable: true })
   errorLog: string[];
 
-  /** The Boardupscale project that was created/targeted by this import */
+  /** The NexScale project that was created/targeted by this import */
   @Column({ name: 'project_id', type: 'uuid', nullable: true })
   projectId: string;
 

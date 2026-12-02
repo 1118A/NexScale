@@ -1,7 +1,7 @@
 export type RecentProject = { key: string; name: string }
 
 export function recentProjectsStorageKey(orgId: string, userId: string): string {
-  return `boardupscale:recent-projects:${orgId}:${userId}`
+  return `nexscale:recent-projects:${orgId}:${userId}`
 }
 
 export function readRecentProjects(orgId: string, userId: string): RecentProject[] {

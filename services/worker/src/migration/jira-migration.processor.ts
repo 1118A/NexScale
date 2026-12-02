@@ -1,7 +1,7 @@
 /**
  * JiraMigrationProcessor
  *
- * BullMQ worker that executes a Jira → Boardupscale migration run in six
+ * BullMQ worker that executes a Jira → NexScale migration run in six
  * resumable phases:
  *
  *   1  members    — upsert Jira users into users + org_members
@@ -3310,7 +3310,7 @@ async function processJob(
           name: p.name,
           issueCount: p.issueCount,
           status: fc.failed_issues > 0 ? 'partial' : 'success',
-          boardupscaleProjectId: state.jiraProjectIdToLocalId[p.key],
+          nexscaleProjectId: state.jiraProjectIdToLocalId[p.key],
         })),
         totalMigrated: fc.processed_issues,
         totalFailed: fc.failed_issues,

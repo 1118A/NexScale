@@ -43,7 +43,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Boardupscale version
+      label: NexScale version
       description: Git tag or commit hash (`git rev-parse --short HEAD`)
       placeholder: "v1.0.0 or abc1234"
     validations:

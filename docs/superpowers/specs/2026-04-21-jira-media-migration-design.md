@@ -1,6 +1,6 @@
 # Jira Media & Attachment Migration — Design Spec
 
-**Goal:** Fully migrate Jira issue attachments and inline images into Boardupscale (MinIO) during the Jira import pipeline, with complete resumability and robust error handling.
+**Goal:** Fully migrate Jira issue attachments and inline images into NexScale (MinIO) during the Jira import pipeline, with complete resumability and robust error handling.
 
 **Architecture:** Three interlocking changes to the worker pipeline — Phase 4 captures attachment metadata into a staging table, `adfToText()` emits inline image placeholders instead of silently dropping them, and Phase 6 is fully implemented as a resumable batch-download pipeline writing to MinIO and the `attachments` table. No schema changes to `issues.description` or `comments.content` (TEXT stays TEXT). No new NestJS modules or API endpoints — the worker uses `@aws-sdk/client-s3` and raw SQL directly.
 

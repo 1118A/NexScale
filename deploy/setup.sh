@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# Boardupscale — EC2 Production Setup Script
+# NexScale — EC2 Production Setup Script
 # Tested on: Ubuntu 22.04 / 24.04
 # Run as root: sudo bash deploy/setup.sh
 # =============================================================
@@ -14,7 +14,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 echo -e "${BOLD}==============================${NC}"
-echo -e "${BOLD} Boardupscale Production Setup${NC}"
+echo -e "${BOLD} NexScale Production Setup${NC}"
 echo -e "${BOLD}==============================${NC}\n"
 
 # --- Check .env exists ---

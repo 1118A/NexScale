@@ -7,28 +7,28 @@ We welcome contributions of all kinds — bug reports, feature requests, documen
 ## Quick Start
 
 1. **Fork** the repo on GitHub
-2. **Clone** your fork: `git clone https://github.com/YOUR_USERNAME/boardupscale.git`
+2. **Clone** your fork: `git clone https://github.com/YOUR_USERNAME/nexscale.git`
 3. Set up the [development environment](Development-Setup)
 4. Create a **feature branch**: `git checkout -b feat/your-feature`
 5. Make your changes
 6. **Push** and open a **Pull Request** against `main`
 
-See [CONTRIBUTING.md](https://github.com/codeupscale/boardupscale/blob/main/CONTRIBUTING.md) for the full guide.
+See [CONTRIBUTING.md](https://github.com/1118A/NexScale/blob/main/CONTRIBUTING.md) for the full guide.
 
 ---
 
 ## Reporting Bugs
 
-1. Search [existing issues](https://github.com/codeupscale/boardupscale/issues) — it may already be reported
-2. Open a [Bug Report](https://github.com/codeupscale/boardupscale/issues/new?template=bug_report.yml)
+1. Search [existing issues](https://github.com/1118A/NexScale/issues) — it may already be reported
+2. Open a [Bug Report](https://github.com/1118A/NexScale/issues/new?template=bug_report.yml)
 3. Include: steps to reproduce, expected vs. actual behaviour, version, and deployment type
 
 ---
 
 ## Requesting Features
 
-1. Search [existing discussions](https://github.com/codeupscale/boardupscale/discussions) first
-2. Open a [Feature Request](https://github.com/codeupscale/boardupscale/issues/new?template=feature_request.yml)
+1. Search [existing discussions](https://github.com/1118A/NexScale/discussions) first
+2. Open a [Feature Request](https://github.com/1118A/NexScale/issues/new?template=feature_request.yml)
 
 ---
 
@@ -67,6 +67,6 @@ Target: **80%+ coverage** for new code.
 
 Found a vulnerability? **Do not open a public issue.**
 
-Email `security@boardupscale.com` or use [GitHub Security Advisories](https://github.com/codeupscale/boardupscale/security/advisories/new).
+Email `security@nexscale.com` or use [GitHub Security Advisories](https://github.com/1118A/NexScale/security/advisories/new).
 
-See [SECURITY.md](https://github.com/codeupscale/boardupscale/blob/main/SECURITY.md) for the responsible disclosure process.
+See [SECURITY.md](https://github.com/1118A/NexScale/blob/main/SECURITY.md) for the responsible disclosure process.

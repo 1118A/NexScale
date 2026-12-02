@@ -71,7 +71,7 @@ export class StartApiImportDto {
 
   @ApiProperty({
     required: false,
-    description: 'Target Boardupscale project ID (import all selected Jira projects into one)',
+    description: 'Target NexScale project ID (import all selected Jira projects into one)',
   })
   @IsUUID()
   @IsOptional()
@@ -79,7 +79,7 @@ export class StartApiImportDto {
 
   @ApiProperty({
     required: false,
-    description: 'User mapping overrides: { jiraEmail: boardupscaleUserId }',
+    description: 'User mapping overrides: { jiraEmail: nexscaleUserId }',
   })
   @IsOptional()
   userMapping?: Record<string, string>;

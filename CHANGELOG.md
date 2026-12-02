@@ -1,9 +1,9 @@
 # Changelog
 
-All notable changes to Boardupscale are documented in this file.
+All notable changes to NexScale are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Boardupscale adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+NexScale adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
@@ -16,7 +16,7 @@ Boardupscale adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [1.0.0] — 2026-03-11
 
-Initial public open-source release of Boardupscale — a self-hosted Jira
+Initial public open-source release of NexScale — a self-hosted Jira
 replacement built with NestJS, React, PostgreSQL, Redis, and Elasticsearch.
 
 ### Added
@@ -111,5 +111,5 @@ replacement built with NestJS, React, PostgreSQL, Redis, and Elasticsearch.
 
 ---
 
-[Unreleased]: https://github.com/codeupscale/boardupscale/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/codeupscale/boardupscale/releases/tag/v1.0.0
+[Unreleased]: https://github.com/1118A/NexScale/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/1118A/NexScale/releases/tag/v1.0.0

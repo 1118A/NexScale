@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Status
 
-**In active development.** Core modules are built — 28 NestJS modules (issues, boards, sprints, auth, automation, GitHub integration, search, notifications, etc.) and a React/Vite frontend with pages, components, hooks, and store. The SRS (`Boardupscale_SRS.md`) remains the authoritative source for any unimplemented features.
+**In active development.** Core modules are built — 28 NestJS modules (issues, boards, sprints, auth, automation, GitHub integration, search, notifications, etc.) and a React/Vite frontend with pages, components, hooks, and store. The SRS (`NexScale_SRS.md`) remains the authoritative source for any unimplemented features.
 
 ## Project Overview
 
-Boardupscale is a self-hosted Jira replacement for CodeUpscale — a multi-tenant, web-based project management platform supporting Scrum, Kanban, and hybrid agile methodologies.
+NexScale is a self-hosted Jira replacement for CodeUpscale — a multi-tenant, web-based project management platform supporting Scrum, Kanban, and hybrid agile methodologies.
 
 ## Planned Tech Stack
 

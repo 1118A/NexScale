@@ -1,6 +1,6 @@
 # API Reference
 
-Boardupscale exposes a full REST API. All endpoints are prefixed with `/api`.
+NexScale exposes a full REST API. All endpoints are prefixed with `/api`.
 
 ---
 

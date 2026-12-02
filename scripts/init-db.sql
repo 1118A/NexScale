@@ -1,6 +1,6 @@
 -- ============================================================
 --
---  Boardupscale — DEPRECATED bootstrap script
+--  NexScale — DEPRECATED bootstrap script
 --
 --  ⚠  This file is no longer used.
 --

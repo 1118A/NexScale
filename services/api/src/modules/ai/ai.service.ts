@@ -357,7 +357,7 @@ export class AiService implements OnModuleInit {
     const cached = await this.getCache<FieldSuggestions>(cacheKey);
     if (cached) return cached;
 
-    const systemPrompt = `You are a project management AI assistant for a Jira-like tool called Boardupscale.
+    const systemPrompt = `You are a project management AI assistant for a Jira-like tool called NexScale.
 Given an issue title (and optional description), classify the issue and suggest:
 1. type: one of "bug", "task", "story", "epic", "subtask"
 2. priority: one of "critical", "high", "medium", "low"

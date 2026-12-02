@@ -5,7 +5,7 @@ name: Ops — Clear migration state for an org
 #   - jira_connections
 #   - BullMQ jobs / retry keys for the affected runs
 #
-# Use when you want to delete a Boardupscale project and re-migrate from Jira
+# Use when you want to delete a NexScale project and re-migrate from Jira
 # cleanly — without leftover staging rows or queued retry jobs from the old run.
 # Dry-run defaults to true for safety.
 #

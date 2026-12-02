@@ -6,7 +6,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * duplicate comments.
  *
  * The index is partial (WHERE jira_comment_id IS NOT NULL) so native
- * Boardupscale comments (NULL jira_comment_id) are unaffected.
+ * NexScale comments (NULL jira_comment_id) are unaffected.
  */
 export class AddJiraCommentId1744800000000 implements MigrationInterface {
   name = 'AddJiraCommentId1744800000000';

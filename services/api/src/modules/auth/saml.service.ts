@@ -205,7 +205,7 @@ export class SamlService {
   // ── Generate SP Metadata XML ────────────────────────────────────────────
 
   async getMetadata(orgSlug?: string): Promise<string> {
-    let issuer = this.configService.get<string>('saml.issuer') || 'boardupscale';
+    let issuer = this.configService.get<string>('saml.issuer') || 'nexscale';
     let callbackUrl = this.getDefaultCallbackUrl();
 
     // If orgSlug is provided, use org-specific config

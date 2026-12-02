@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
- * Seed data migration — Boardupscale v1.0.0
+ * Seed data migration — NexScale v1.0.0
  *
  * Inserts the immutable baseline data every fresh installation requires:
  *   - Granular permission definitions (resource × action pairs)

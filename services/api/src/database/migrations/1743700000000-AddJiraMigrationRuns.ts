@@ -4,7 +4,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * Migration: AddJiraMigrationRuns
  *
  * Creates the `jira_migration_runs` table — the durable audit trail and
- * resume-checkpoint store for the Jira → Boardupscale migration wizard.
+ * resume-checkpoint store for the Jira → NexScale migration wizard.
  *
  * Design notes:
  *  - Pure CREATE TABLE (no ALTER on existing tables) → zero table-lock risk.

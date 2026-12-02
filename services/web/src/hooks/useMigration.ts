@@ -113,7 +113,7 @@ export interface MigrationReport extends MigrationStatus {
       name: string
       issueCount: number
       status: 'success' | 'partial' | 'failed'
-      boardupscaleProjectId?: string
+      nexscaleProjectId?: string
     }>
     totalMigrated: number
     totalFailed: number

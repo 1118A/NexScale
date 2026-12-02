@@ -119,7 +119,7 @@ export function RegisterPage() {
   /* ── Register form ── */
   return (
     <div className="dark login-gaming-bg min-h-screen flex overflow-hidden">
-      <SEO title="Create Account" description="Create your free Boardupscale account and start managing projects with AI-powered tools." canonical="/register" noIndex />
+      <SEO title="Create Account" description="Create your free NexScale account and start managing projects with AI-powered tools." canonical="/register" noIndex />
 
       <div className="login-orb login-orb-1" />
       <div className="login-orb login-orb-2" />
@@ -149,7 +149,7 @@ export function RegisterPage() {
           </div>
         </div>
         <p className="relative z-10 text-white/25 text-xs">
-          © {new Date().getFullYear()} Boardupscale. All rights reserved.
+          © {new Date().getFullYear()} NexScale. All rights reserved.
         </p>
       </div>
 

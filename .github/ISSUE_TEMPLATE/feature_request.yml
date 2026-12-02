@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting an improvement! Before submitting, please search [existing issues](https://github.com/codeupscale/boardupscale/issues) and [discussions](https://github.com/codeupscale/boardupscale/discussions) to avoid duplicates.
+        Thanks for suggesting an improvement! Before submitting, please search [existing issues](https://github.com/1118A/NexScale/issues) and [discussions](https://github.com/1118A/NexScale/discussions) to avoid duplicates.
 
   - type: textarea
     id: problem
@@ -66,7 +66,7 @@ body:
       options:
         - Nice to have
         - Would significantly improve my workflow
-        - Blocking — I can't use Boardupscale without this
+        - Blocking — I can't use NexScale without this
     validations:
       required: true
 

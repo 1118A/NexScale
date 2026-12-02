@@ -1,6 +1,6 @@
 # GitHub Integration
 
-Connect Boardupscale to GitHub to link pull requests and commits to issues automatically.
+Connect NexScale to GitHub to link pull requests and commits to issues automatically.
 
 ---
 
@@ -19,7 +19,7 @@ Connect Boardupscale to GitHub to link pull requests and commits to issues autom
 
 1. Go to your GitHub organisation → **Settings → Developer settings → GitHub Apps → New GitHub App**
 2. Set:
-   - **GitHub App name:** `Boardupscale - YourOrg`
+   - **GitHub App name:** `NexScale - YourOrg`
    - **Homepage URL:** `https://your-domain`
    - **Webhook URL:** `https://your-domain/api/github/webhook`
    - **Webhook secret:** generate a random string and save it
@@ -36,7 +36,7 @@ Connect Boardupscale to GitHub to link pull requests and commits to issues autom
 6. Generate a **private key** — download the `.pem` file
 7. Note the **App ID**
 
-### Step 2 — Configure Boardupscale
+### Step 2 — Configure NexScale
 
 Add to your `.env`:
 
@@ -61,7 +61,7 @@ Restart the API container.
 3. Select your organisation (or specific repositories)
 4. Click **Install**
 
-### Step 4 — Connect in Boardupscale
+### Step 4 — Connect in NexScale
 
 1. Go to **Project Settings → GitHub Integration**
 2. Click **Connect to GitHub**
@@ -105,7 +105,7 @@ On an issue linked to one or more PRs, the GitHub panel shows:
 
 When a PR that references an issue with `fixes PROJ-42` is merged:
 
-1. Boardupscale receives the webhook event
+1. NexScale receives the webhook event
 2. The issue transitions to the **Done** status (or the last status in the workflow)
 3. A comment is added: "Automatically closed — PR #123 merged by @username"
 

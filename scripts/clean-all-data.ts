@@ -177,7 +177,7 @@ function preflight(): boolean {
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
-  log('Boardupscale — clean all user data');
+  log('NexScale — clean all user data');
   log('='.repeat(50));
 
   if (!preflight()) {

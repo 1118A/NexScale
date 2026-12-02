@@ -7,7 +7,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * "WHERE NOT EXISTS by name" pattern.
  *
  * The index is partial (WHERE jira_sprint_id IS NOT NULL) so native
- * Boardupscale sprints (NULL jira_sprint_id) are unaffected.
+ * NexScale sprints (NULL jira_sprint_id) are unaffected.
  *
  * Existing rows receive NULL for jira_sprint_id; the migration worker will
  * backfill them by name on the next re-import run.

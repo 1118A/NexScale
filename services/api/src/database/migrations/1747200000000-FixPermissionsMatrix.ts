@@ -2,7 +2,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
  * FixPermissionsMatrix — aligns the DB permission grant matrix with the
- * BoardUpscale_Roles_Permissions_v3.csv spec.
+ * NexScale_Roles_Permissions_v3.csv spec.
  *
  * Changes:
  *  A. Insert 29 missing permission rows (attachment, archive, watcher, voter,

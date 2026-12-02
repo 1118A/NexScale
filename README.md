@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Boardupscale</h1>
+<h1>NexScale</h1>
 
 <p><strong>The free, open-source alternative to Jira.</strong></p>
 
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen?style=flat-square" alt="Node.js 20+" />
   <img src="https://img.shields.io/badge/docker-ready-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
   <img src="https://img.shields.io/badge/PostgreSQL-15%2B-4169e1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 15+" />
-  <img src="https://img.shields.io/github/actions/workflow/status/codeupscale/boardupscale/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" />
+  <img src="https://img.shields.io/github/actions/workflow/status/1118A/NexScale/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" />
 </p>
 
 </div>
@@ -113,7 +113,7 @@
 - Full REST API with Swagger docs (`/api/docs`)
 - API key authentication for CI/CD and integrations
 - Outgoing webhooks with configurable events and retry logic
-- **MCP server** — use Boardupscale from Claude Code or Cursor via natural language
+- **MCP server** — use NexScale from Claude Code or Cursor via natural language
 
 ### 🖥 Self-hosted & Free
 - Single `docker compose up` — up in under 2 minutes
@@ -130,8 +130,8 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/codeupscale/boardupscale.git
-cd boardupscale
+git clone https://github.com/1118A/NexScale.git
+cd nexscale
 
 # 2. Copy and configure environment variables
 cp .env.example .env
@@ -208,7 +208,7 @@ See `.env.example` for the full reference with documentation comments.
 ## 🏗 Architecture
 
 ```
-boardupscale/
+nexscale/
 ├── services/
 │   ├── api/          # NestJS REST API + WebSocket server  (port 4000)
 │   ├── web/          # React SPA                           (port 3000)
@@ -302,9 +302,9 @@ See **[SECURITY.md](SECURITY.md)** for the responsible disclosure process.
 
 ## 📄 License
 
-Boardupscale is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+NexScale is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-This means you can freely self-host, modify, and redistribute Boardupscale. If you offer Boardupscale as a hosted service (SaaS), you must release your modifications under the same licence.
+This means you can freely self-host, modify, and redistribute NexScale. If you offer NexScale as a hosted service (SaaS), you must release your modifications under the same licence.
 
 See [LICENSE](LICENSE) for the full text.
 

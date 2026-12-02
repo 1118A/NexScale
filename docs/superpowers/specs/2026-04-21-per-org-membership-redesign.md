@@ -201,4 +201,4 @@ Do this alongside Phase 1 of the member redesign — the migration shape is simi
 - Notion: same pattern.
 - Slack: single Slack user, many workspace memberships with per-workspace roles.
 
-All of them model this as the design above. Boardupscale currently does not — the redesign brings us in line with the category standard.
+All of them model this as the design above. NexScale currently does not — the redesign brings us in line with the category standard.

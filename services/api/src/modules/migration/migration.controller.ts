@@ -83,7 +83,7 @@ export class MigrationController {
    * Persist configuration and enqueue the BullMQ migration job.
    */
   @Post('start')
-  @ApiOperation({ summary: 'Start the Jira → Boardupscale migration' })
+  @ApiOperation({ summary: 'Start the Jira → NexScale migration' })
   @ApiResponse({ status: 201, description: 'Migration enqueued — returns runId' })
   @ApiResponse({ status: 400, description: 'Bad request or migration already in progress' })
   async start(

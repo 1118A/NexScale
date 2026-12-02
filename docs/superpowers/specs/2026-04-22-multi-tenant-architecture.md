@@ -9,7 +9,7 @@
 
 ## 0. Executive summary
 
-Boardupscale's `users` table today conflates **identity** (who you are) with **membership** (what you can do in a given workspace). Every bug in the Apr 21–22 cluster traces back to that one decision. This document:
+NexScale's `users` table today conflates **identity** (who you are) with **membership** (what you can do in a given workspace). Every bug in the Apr 21–22 cluster traces back to that one decision. This document:
 
 1. Lays out the target multi-tenant model (the shape Linear / Notion / Slack / Jira all use).
 2. Enumerates every user scenario and edge case the system must handle.
@@ -164,7 +164,7 @@ Enumerated here because any one of these tends to become a P0 bug in production:
 10. **Org admin downgraded to member mid-session.** Next privileged action hits the per-request permission check and 403s. Frontend refreshes and re-renders the UI with reduced permissions.
 11. **Owner promoted themselves to admin in another org but is still owner of their home.** Permitted — roles are per-org. No global conflict.
 12. **User with pending invites to Orgs X, Y, Z accepts X.** Y and Z stay pending until they click those links. Each accept is independent.
-13. **Password reset — which org sends the email?** Password reset is identity-level; email is from the platform (`no-reply@boardupscale.com`), not any specific org. No per-org branding here; avoids leaking membership info.
+13. **Password reset — which org sends the email?** Password reset is identity-level; email is from the platform (`no-reply@nexscale.com`), not any specific org. No per-org branding here; avoids leaking membership info.
 14. **User logs in from a device in a country that triggers MFA policy.** MFA is identity-level. Policy can be org-level in the future (out of scope).
 15. **Bulk org deactivation (customer offboarding).** New helper: deactivate ALL memberships for an org in one query; audit event.
 16. **Jira re-migration of an org that has acceptance history.** New placeholder users replace nothing; existing accepted users re-link via email; their real account stays. No role demotion.

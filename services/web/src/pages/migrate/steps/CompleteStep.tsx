@@ -73,7 +73,7 @@ export function CompleteStep({ runId }: CompleteStepProps) {
         </div>
         <h2 className="text-2xl font-bold text-foreground">Migration Complete</h2>
         <p className="mt-2 text-muted-foreground">
-          Your Jira data has been successfully imported into Boardupscale.
+          Your Jira data has been successfully imported into NexScale.
         </p>
       </div>
 

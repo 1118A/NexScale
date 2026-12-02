@@ -15,8 +15,8 @@ Get a full local development environment running with hot reload in minutes.
 ## 1. Clone & Configure
 
 ```bash
-git clone https://github.com/codeupscale/boardupscale.git
-cd boardupscale
+git clone https://github.com/1118A/NexScale.git
+cd nexscale
 cp .env.example .env
 ```
 
@@ -147,7 +147,7 @@ npm run test:watch
 ## Project Structure
 
 ```
-boardupscale/
+nexscale/
 ├── services/
 │   ├── api/
 │   │   └── src/

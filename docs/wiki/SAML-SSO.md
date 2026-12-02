@@ -1,16 +1,16 @@
 # SAML 2.0 SSO
 
-Boardupscale supports SAML 2.0 for enterprise single sign-on. Users log in through your existing identity provider (IdP) — Okta, Azure AD, Google Workspace, OneLogin, etc.
+NexScale supports SAML 2.0 for enterprise single sign-on. Users log in through your existing identity provider (IdP) — Okta, Azure AD, Google Workspace, OneLogin, etc.
 
 ---
 
 ## How It Works
 
 ```
-User → Boardupscale Login → Redirect to IdP → User authenticates → IdP posts SAML assertion → Boardupscale → Logged in
+User → NexScale Login → Redirect to IdP → User authenticates → IdP posts SAML assertion → NexScale → Logged in
 ```
 
-Boardupscale acts as the **Service Provider (SP)**. Your corporate IdP handles the authentication.
+NexScale acts as the **Service Provider (SP)**. Your corporate IdP handles the authentication.
 
 ---
 
@@ -57,7 +57,7 @@ The key values:
 4. Attribute mapping: `Primary Email` → `email`
 5. Download the IdP metadata
 
-### Step 3 — Configure Boardupscale
+### Step 3 — Configure NexScale
 
 Add to your `.env`:
 
@@ -94,7 +94,7 @@ Or use the **SSO Login** button on the login page and enter the organisation slu
 ## User Provisioning
 
 When a user logs in via SAML for the first time:
-- If a Boardupscale account exists with that email → they are logged in
+- If a NexScale account exists with that email → they are logged in
 - If no account exists → one is created automatically and the user is added to the organisation as a **Member**
 
 Existing passwords are not affected — users can still log in with email/password unless you disable it.

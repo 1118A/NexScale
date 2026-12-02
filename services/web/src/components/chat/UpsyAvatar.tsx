@@ -1,5 +1,5 @@
 /**
- * Upsy — the Boardupscale AI Assistant avatar.
+ * Upsy — the NexScale AI Assistant avatar.
  * An SVG bot face with the brand purple gradient.
  */
 export function UpsyAvatar({ size = 32, className }: { size?: number; className?: string }) {

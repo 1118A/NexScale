@@ -11,7 +11,7 @@ import { User } from '../users/entities/user.entity';
 /**
  * TelemetryService
  *
- * Sends a single anonymous ping to the Boardupscale telemetry endpoint on
+ * Sends a single anonymous ping to the NexScale telemetry endpoint on
  * startup.  No personally identifiable information is ever transmitted.
  *
  * Payload (all fields are anonymous):
@@ -91,7 +91,7 @@ export class TelemetryService implements OnApplicationBootstrap {
           headers: {
             'Content-Type': 'application/json',
             'Content-Length': Buffer.byteLength(body),
-            'User-Agent': `Boardupscale/${process.env.npm_package_version || '1.0.0'}`,
+            'User-Agent': `NexScale/${process.env.npm_package_version || '1.0.0'}`,
           },
           timeout: 5000,
         },

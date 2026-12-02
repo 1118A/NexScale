@@ -95,7 +95,7 @@ export class WebhooksController {
       event: 'webhook.test',
       timestamp: new Date().toISOString(),
       data: {
-        message: 'This is a test webhook delivery from Boardupscale',
+        message: 'This is a test webhook delivery from NexScale',
         webhookId: webhook.id,
         webhookName: webhook.name,
       },

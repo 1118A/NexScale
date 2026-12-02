@@ -144,7 +144,7 @@ export class McpServerFactory {
   }
 
   create(ctx: McpContext): McpServer {
-    const server = new McpServer({ name: 'boardupscale', version: '1.0.0' });
+    const server = new McpServer({ name: 'nexscale', version: '1.0.0' });
 
     // Registering through a loosely typed handle avoids the SDK's deep zod
     // generics (they blow up tsc memory); args are typed via z.infer instead.
@@ -194,7 +194,7 @@ export class McpServerFactory {
 
     tool(
       'whoami',
-      'Show the Boardupscale user and organization this token acts as.',
+      'Show the NexScale user and organization this token acts as.',
       {},
       async () => ({
         userId: ctx.userId,

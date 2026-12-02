@@ -3,8 +3,8 @@ import { Logo } from '@/components/Logo'
 import { SEO } from '@/components/seo/SEO'
 
 const LAST_UPDATED = 'April 8, 2026'
-const SUPPORT_EMAIL = 'support@boardupscale.com'
-const APP_URL = 'https://app.boardupscale.com'
+const SUPPORT_EMAIL = 'support@nexscale.com'
+const APP_URL = 'https://app.nexscale.com'
 
 const sections = [
   { id: 'overview',        label: 'Overview' },
@@ -24,13 +24,13 @@ const sections = [
 export function PrivacyPage() {
   return (
     <>
-      <SEO title="Privacy Policy — Boardupscale" description="How Boardupscale collects, uses, and protects your data." />
+      <SEO title="Privacy Policy — NexScale" description="How NexScale collects, uses, and protects your data." />
 
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="border-b border-border bg-card">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <Link to="/" aria-label="Boardupscale home">
+            <Link to="/" aria-label="NexScale home">
               <Logo size="sm" />
             </Link>
             <Link
@@ -77,7 +77,7 @@ export function PrivacyPage() {
                   Last updated: {LAST_UPDATED}
                 </p>
                 <p className="mt-4 text-foreground leading-relaxed">
-                  Boardupscale (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is a self-hosted project management
+                  NexScale (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is a self-hosted project management
                   platform built by CodeUpscale. This Privacy Policy explains how we collect,
                   use, store, and protect information when you use{' '}
                   <a href={APP_URL} className="text-primary hover:underline dark:text-primary">
@@ -92,7 +92,7 @@ export function PrivacyPage() {
                 {/* 1. Overview */}
                 <Section id="overview" title="1. Overview">
                   <p>
-                    Boardupscale is designed as a <strong>multi-tenant platform</strong>. Each
+                    NexScale is designed as a <strong>multi-tenant platform</strong>. Each
                     organisation&apos;s data is completely isolated from every other organisation —
                     every database query is scoped to your organisation and is never accessible
                     to other tenants. We do not sell your data, and we do not use your project
@@ -131,7 +131,7 @@ export function PrivacyPage() {
                     <li>
                       If you use the Jira Migration feature, we temporarily process data from your
                       Atlassian account (projects, issues, sprints, members) solely to import it
-                      into your Boardupscale organisation. Atlassian OAuth tokens are stored
+                      into your NexScale organisation. Atlassian OAuth tokens are stored
                       encrypted and are refreshed automatically.
                     </li>
                   </ul>
@@ -246,7 +246,7 @@ export function PrivacyPage() {
                   <p>We do <strong>not</strong> sell, rent, or trade your personal data. We may share data only in these limited circumstances:</p>
                   <ul>
                     <li><strong>Service providers:</strong> Third-party processors listed in Section 4, under contract and only for the purposes described.</li>
-                    <li><strong>Legal compliance:</strong> If required by law, court order, or to protect the rights, property, or safety of Boardupscale, its users, or the public.</li>
+                    <li><strong>Legal compliance:</strong> If required by law, court order, or to protect the rights, property, or safety of NexScale, its users, or the public.</li>
                     <li><strong>Business transfer:</strong> In the event of a merger or acquisition, your data may be transferred with advance notice to affected users.</li>
                     <li><strong>With your consent:</strong> For any other purpose, only with your explicit consent.</li>
                   </ul>
@@ -285,7 +285,7 @@ export function PrivacyPage() {
                 {/* 10. Children */}
                 <Section id="children" title="10. Children's Privacy">
                   <p>
-                    Boardupscale is a professional project management tool intended for users
+                    NexScale is a professional project management tool intended for users
                     aged 16 and above. We do not knowingly collect personal data from children
                     under 16. If you believe a child has provided us personal information, please
                     contact us at{' '}
@@ -311,7 +311,7 @@ export function PrivacyPage() {
                 <Section id="contact" title="12. Contact Us">
                   <p>For privacy-related questions, data access requests, or to report a concern:</p>
                   <div className="mt-4 rounded-lg bg-primary/10 border border-primary/20 p-5">
-                    <p className="font-semibold text-foreground">CodeUpscale — Boardupscale Team</p>
+                    <p className="font-semibold text-foreground">CodeUpscale — NexScale Team</p>
                     <p className="mt-1 text-foreground">
                       Email:{' '}
                       <a
@@ -339,7 +339,7 @@ export function PrivacyPage() {
                   to="/login"
                   className="text-primary hover:text-primary dark:text-primary dark:hover:text-primary font-medium transition-colors"
                 >
-                  Back to Boardupscale
+                  Back to NexScale
                 </Link>
               </div>
             </main>

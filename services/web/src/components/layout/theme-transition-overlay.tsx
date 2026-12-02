@@ -67,11 +67,11 @@ export function ThemeTransitionOverlay() {
       }
     >
       {/* Brand mark.
-          The Logo's "Board" text uses `text-foreground` which is dark in
+          The Logo's "Nex" text uses `text-foreground` which is dark in
           light mode and light in dark mode. The overlay's bg is always
           zinc-950, so we force all span descendants to white here so the
           brand reads cleanly regardless of which theme we're transitioning
-          from / to. The "upscale" gradient is background-clipped and
+          from / to. The "Scale" gradient is background-clipped and
           unaffected by the color override. */}
       <div className="motion-safe:animate-in motion-safe:fade-in-50 motion-safe:slide-in-from-bottom-2 motion-safe:duration-300 [&_span]:!text-white">
         <Logo size="lg" variant="full" />

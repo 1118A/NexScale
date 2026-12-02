@@ -12,7 +12,7 @@
 
 ## Reporting a Vulnerability
 
-**Please do not report security vulnerabilities through public GitHub issues, pull requests, or Discussions.** Public disclosure before a fix is available puts all Boardupscale users at risk.
+**Please do not report security vulnerabilities through public GitHub issues, pull requests, or Discussions.** Public disclosure before a fix is available puts all NexScale users at risk.
 
 ### How to Report
 
@@ -54,7 +54,7 @@ You will receive an acknowledgement within **48 hours** and a full response with
 
 ## Security Best Practices for Self-Hosters
 
-If you are running Boardupscale yourself, please follow these guidelines:
+If you are running NexScale yourself, please follow these guidelines:
 
 - **Change `JWT_SECRET`** to a cryptographically random value of at least 64 characters before going to production
 - **Run behind HTTPS** — use a reverse proxy (Nginx, Caddy, Traefik) with a valid TLS certificate
@@ -76,4 +76,4 @@ We will not pursue legal action against researchers who:
 - Do not access, modify, or delete other users' data
 - Do not disrupt service availability
 
-Thank you for helping keep Boardupscale and its users safe. 🙏
+Thank you for helping keep NexScale and its users safe. 🙏

@@ -8,7 +8,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *  - The migration worker to identify previously-migrated projects on
  *    re-migration and update them (rather than silently skipping or creating
  *    duplicates).
- *  - The UI to distinguish Jira-sourced projects from native Boardupscale
+ *  - The UI to distinguish Jira-sourced projects from native NexScale
  *    projects.
  *
  * Backfill: any project that already has at least one issue with a jira_key

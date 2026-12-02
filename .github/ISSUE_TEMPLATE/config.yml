@@ -2,8 +2,8 @@ blank_issues_enabled: false
 
 contact_links:
   - name: Ask a question / General discussion
-    url: https://github.com/codeupscale/boardupscale/discussions
+    url: https://github.com/1118A/NexScale/discussions
     about: Use Discussions for questions, ideas, and community support.
   - name: Security vulnerability
-    url: https://github.com/codeupscale/boardupscale/security/advisories/new
+    url: https://github.com/1118A/NexScale/security/advisories/new
     about: Report security vulnerabilities privately via GitHub's advisory form.

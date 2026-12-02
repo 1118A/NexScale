@@ -1,4 +1,4 @@
-# Boardupscale — AI / agent context
+# NexScale — AI / agent context
 
 ## Cursor
 
@@ -22,5 +22,5 @@ Orchestration: **`CLAUDE.md`** (pipelines, gates, agent roster).
 
 ## Repo truth
 
-- **Product / features**: `Boardupscale_SRS.md`
+- **Product / features**: `NexScale_SRS.md`
 - **Stack & ports**: `CLAUDE.md`

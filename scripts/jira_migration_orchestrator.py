@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Production-oriented entrypoint for Jira → Boardupscale migration.
+Production-oriented entrypoint for Jira → NexScale migration.
 
 This does NOT replace the API/worker (issues are imported via BullMQ). It chains:
 
   1. Optional: org users from Jira groups → Postgres (`jira_sync_org_members_to_db.py`)
   2. Issues: Jira REST → JSON → upload → `import` queue (`jira_cloud_import.py`)
 
-Read: docs/JIRA_TO_BOARDUPSCALE_MIGRATION_PLAN.md
+Read: docs/JIRA_TO_NEXSCALE_MIGRATION_PLAN.md
 
 Examples:
   # Sanity-check env
   python3 scripts/jira_migration_orchestrator.py doctor
 
-  # Sync members only (needs DATABASE_URL, BOARDUPSCALE_ORG_ID, JIRA_*)
+  # Sync members only (needs DATABASE_URL, NEXSCALE_ORG_ID, JIRA_*)
   python3 scripts/jira_migration_orchestrator.py sync-members -- --dry-run
 
-  # Import issues (needs BOARDUPSCALE_EMAIL/PASSWORD, JIRA_*, worker running)
+  # Import issues (needs NEXSCALE_EMAIL/PASSWORD, JIRA_*, worker running)
   python3 scripts/jira_migration_orchestrator.py import-issues -- --skip-existing --max-projects 3
 
   # Both phases
@@ -45,8 +45,8 @@ def cmd_doctor() -> int:
     ok = True
     for label, keys in [
         ("Jira", ("JIRA_URL", "JIRA_USERNAME", "JIRA_API_TOKEN")),
-        ("Boardupscale API (for issues)", ("BOARDUPSCALE_EMAIL", "BOARDUPSCALE_PASSWORD")),
-        ("Boardupscale DB (for member sync)", ("DATABASE_URL", "BOARDUPSCALE_ORG_ID")),
+        ("NexScale API (for issues)", ("NEXSCALE_EMAIL", "NEXSCALE_PASSWORD")),
+        ("NexScale DB (for member sync)", ("DATABASE_URL", "NEXSCALE_ORG_ID")),
     ]:
         missing = [k for k in keys if not os.environ.get(k)]
         if missing:
@@ -56,13 +56,13 @@ def cmd_doctor() -> int:
             print(f"[ OK ] {label}")
     print()
     print("Worker: import queue must be consumed (services/worker) for issue import.")
-    print("Docs:   docs/JIRA_TO_BOARDUPSCALE_MIGRATION_PLAN.md")
+    print("Docs:   docs/JIRA_TO_NEXSCALE_MIGRATION_PLAN.md")
     return 0 if ok else 1
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Orchestrate Jira → Boardupscale migration phases (see docs).",
+        description="Orchestrate Jira → NexScale migration phases (see docs).",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 

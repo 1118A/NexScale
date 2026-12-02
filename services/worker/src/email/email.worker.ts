@@ -99,14 +99,14 @@ function emailWrapper(title: string, bodyHtml: string): string {
   <div class="wrapper">
     <div class="container">
       <div class="header">
-        <h1>Board<span>upscale</span></h1>
+        <h1>Nex<span>Scale</span></h1>
       </div>
       <div class="body">
         ${bodyHtml}
       </div>
       <div class="footer">
-        <p>You received this email because you have an account on Boardupscale.</p>
-        <p>&copy; ${new Date().getFullYear()} Boardupscale. All rights reserved.</p>
+        <p>You received this email because you have an account on NexScale.</p>
+        <p>&copy; ${new Date().getFullYear()} NexScale. All rights reserved.</p>
       </div>
     </div>
   </div>
@@ -116,11 +116,11 @@ function emailWrapper(title: string, bodyHtml: string): string {
 
 function welcomeTemplate(data: WelcomeJobData): { subject: string; html: string } {
   return {
-    subject: `Welcome to ${data.organizationName} on Boardupscale`,
+    subject: `Welcome to ${data.organizationName} on NexScale`,
     html: emailWrapper(
-      'Welcome to Boardupscale',
+      'Welcome to NexScale',
       `<h2>Welcome aboard, ${escapeHtml(data.displayName)}!</h2>
-      <p>You've been added to <strong>${escapeHtml(data.organizationName)}</strong> on Boardupscale — your team's project management hub.</p>
+      <p>You've been added to <strong>${escapeHtml(data.organizationName)}</strong> on NexScale — your team's project management hub.</p>
       <p>Here's what you can do to get started:</p>
       <ul style="padding-left:20px; margin: 0 0 16px;">
         <li style="margin-bottom:8px;">Browse your team's projects and boards</li>
@@ -129,7 +129,7 @@ function welcomeTemplate(data: WelcomeJobData): { subject: string; html: string 
         <li style="margin-bottom:8px;">Collaborate with your team in real-time</li>
       </ul>
       <p>
-        <a href="${config.frontend.url}" class="btn">Go to Boardupscale</a>
+        <a href="${config.frontend.url}" class="btn">Go to NexScale</a>
       </p>
       <hr class="divider" />
       <p style="font-size:13px;color:#6b778c;">If you weren't expecting this invitation, you can safely ignore this email.</p>`
@@ -152,7 +152,7 @@ function issueAssignedTemplate(data: IssueAssignedJobData): { subject: string; h
         <a href="${escapeHtml(data.issueUrl)}" class="btn">View Issue</a>
       </p>
       <hr class="divider" />
-      <p style="font-size:13px;color:#6b778c;">You can update this issue's status, add comments, and log work directly from Boardupscale.</p>`
+      <p style="font-size:13px;color:#6b778c;">You can update this issue's status, add comments, and log work directly from NexScale.</p>`
     ),
   };
 }
@@ -179,7 +179,7 @@ function commentMentionedTemplate(data: CommentMentionedJobData): { subject: str
         <a href="${escapeHtml(data.issueUrl)}" class="btn">View Comment</a>
       </p>
       <hr class="divider" />
-      <p style="font-size:13px;color:#6b778c;">Reply directly in Boardupscale to continue the conversation.</p>`
+      <p style="font-size:13px;color:#6b778c;">Reply directly in NexScale to continue the conversation.</p>`
     ),
   };
 }
@@ -218,11 +218,11 @@ function sprintReminderTemplate(data: SprintReminderJobData): { subject: string;
 
 function passwordResetTemplate(data: PasswordResetJobData): { subject: string; html: string } {
   return {
-    subject: 'Reset your Boardupscale password',
+    subject: 'Reset your NexScale password',
     html: emailWrapper(
       'Password Reset',
       `<h2>Reset your password</h2>
-      <p>We received a request to reset the password for your Boardupscale account. Click the button below to choose a new password.</p>
+      <p>We received a request to reset the password for your NexScale account. Click the button below to choose a new password.</p>
       <p>
         <a href="${escapeHtml(data.resetUrl)}" class="btn">Reset Password</a>
       </p>
@@ -236,11 +236,11 @@ function passwordResetTemplate(data: PasswordResetJobData): { subject: string; h
 
 function emailVerificationTemplate(data: EmailVerificationJobData): { subject: string; html: string } {
   return {
-    subject: 'Verify your Boardupscale email address',
+    subject: 'Verify your NexScale email address',
     html: emailWrapper(
       'Email Verification',
       `<h2>Verify your email address</h2>
-      <p>Thanks for signing up for Boardupscale! Please verify your email address by clicking the button below.</p>
+      <p>Thanks for signing up for NexScale! Please verify your email address by clicking the button below.</p>
       <p>
         <a href="${escapeHtml(data.verificationUrl)}" class="btn">Verify Email</a>
       </p>
@@ -254,11 +254,11 @@ function emailVerificationTemplate(data: EmailVerificationJobData): { subject: s
 
 function memberInvitationTemplate(data: MemberInvitationJobData): { subject: string; html: string } {
   return {
-    subject: `You've been invited to ${data.organizationName} on Boardupscale`,
+    subject: `You've been invited to ${data.organizationName} on NexScale`,
     html: emailWrapper(
       'Team Invitation',
       `<h2>You're invited!</h2>
-      <p><strong>${escapeHtml(data.inviterName)}</strong> has invited you to join <strong>${escapeHtml(data.organizationName)}</strong> on Boardupscale.</p>
+      <p><strong>${escapeHtml(data.inviterName)}</strong> has invited you to join <strong>${escapeHtml(data.organizationName)}</strong> on NexScale.</p>
       <p>Click the button below to set up your account and start collaborating with your team.</p>
       <p>
         <a href="${escapeHtml(data.inviteUrl)}" class="btn">Accept Invitation</a>
@@ -273,7 +273,7 @@ function memberInvitationTemplate(data: MemberInvitationJobData): { subject: str
 
 function projectMemberAddedTemplate(data: ProjectMemberAddedJobData): { subject: string; html: string } {
   return {
-    subject: `You've been added to project ${data.projectKey} on Boardupscale`,
+    subject: `You've been added to project ${data.projectKey} on NexScale`,
     html: emailWrapper(
       'Added to Project',
       `<h2>Hi ${escapeHtml(data.displayName)},</h2>

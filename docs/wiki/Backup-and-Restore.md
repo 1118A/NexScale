@@ -1,6 +1,6 @@
 # Backup & Restore
 
-Regular backups protect your data. Boardupscale stores data in two places:
+Regular backups protect your data. NexScale stores data in two places:
 - **PostgreSQL** — all structured data (issues, comments, users, projects, etc.)
 - **MinIO** — file attachments and images
 
@@ -121,8 +121,8 @@ scp boardupscale_migration.sql.gz minio_data.tar.gz user@new-server:/opt/boardup
 
 ### On the new server:
 ```bash
-# Set up Boardupscale (follow Installation guide)
-git clone https://github.com/codeupscale/boardupscale.git
+# Set up NexScale (follow Installation guide)
+git clone https://github.com/1118A/NexScale.git
 cp .env.example .env
 # Configure .env
 

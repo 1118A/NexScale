@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-jira_cloud_import.py — Trigger a live Jira → Boardupscale API import.
+jira_cloud_import.py — Trigger a live Jira → NexScale API import.
 
-This script authenticates against the Boardupscale API, saves (or reuses) a
+This script authenticates against the NexScale API, saves (or reuses) a
 Jira connection, and enqueues a jira-api-import BullMQ job for the specified
 Jira project keys.  The BullMQ worker (services/worker) must be running to
 process the job.
@@ -12,14 +12,14 @@ so all 14 codeupscale.atlassian.net projects are returned:
   AM, CGC, DEV, DROM, DUH, ILG, PCGAD, SC, SDA, SWIR, TEST, TMA, TRAIN, VU
 
 The worker also pre-fetches all Jira org users via /rest/api/3/users/search and
-upserts them as placeholder Boardupscale accounts so assignee/reporter links
+upserts them as placeholder NexScale accounts so assignee/reporter links
 resolve correctly even before those users sign up.
 
 Required environment variables
 -------------------------------
-BOARDUPSCALE_URL      Base URL of the running API, e.g. http://localhost:4000
-BOARDUPSCALE_EMAIL    Email address of a Boardupscale user in the target org
-BOARDUPSCALE_PASSWORD Password of that user
+NEXSCALE_URL      Base URL of the running API, e.g. http://localhost:4000
+NEXSCALE_EMAIL    Email address of a NexScale user in the target org
+NEXSCALE_PASSWORD Password of that user
 JIRA_URL              Jira Cloud base URL, e.g. https://acme.atlassian.net
 JIRA_USERNAME         Jira account email (used for Basic Auth)
 JIRA_API_TOKEN        Jira API token from id.atlassian.com/manage-profile/security/api-tokens
@@ -27,7 +27,7 @@ JIRA_API_TOKEN        Jira API token from id.atlassian.com/manage-profile/securi
 Optional environment variables
 --------------------------------
 JIRA_PROJECT_KEYS     Comma-separated project keys to import (default: all visible projects)
-BOARDUPSCALE_ORG_ID   Organisation UUID (auto-detected from login response if omitted)
+NEXSCALE_ORG_ID   Organisation UUID (auto-detected from login response if omitted)
 SKIP_EXISTING         Set to '1' to skip already-imported issues (always true for API imports)
 MAX_PROJECTS          Maximum number of Jira projects to import in one run (default: unlimited)
 DRY_RUN               Set to '1' to show what would be imported without triggering the job
@@ -95,7 +95,7 @@ def api_request(
         sys.exit(1)
 
 
-# ─── Boardupscale auth ────────────────────────────────────────────────────────
+# ─── NexScale auth ────────────────────────────────────────────────────────
 
 def login(base_url: str, email: str, password: str) -> tuple[str, str]:
     """Log in and return (access_token, organization_id)."""
@@ -110,10 +110,10 @@ def login(base_url: str, email: str, password: str) -> tuple[str, str]:
         print(f"[ERROR] Login did not return an access token. Response: {resp}", file=sys.stderr)
         sys.exit(1)
     if not org_id:
-        print(f"[WARN] Could not detect organizationId from login response — set BOARDUPSCALE_ORG_ID manually")
-        org_id = os.environ.get("BOARDUPSCALE_ORG_ID", "")
+        print(f"[WARN] Could not detect organizationId from login response — set NEXSCALE_ORG_ID manually")
+        org_id = os.environ.get("NEXSCALE_ORG_ID", "")
     if not org_id:
-        print("[ERROR] organizationId is required. Set BOARDUPSCALE_ORG_ID in the environment.", file=sys.stderr)
+        print("[ERROR] organizationId is required. Set NEXSCALE_ORG_ID in the environment.", file=sys.stderr)
         sys.exit(1)
     return token, org_id
 
@@ -193,7 +193,7 @@ def poll_job_status(base_url: str, token: str, job_id: str) -> dict:
 
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Trigger a Jira → Boardupscale live API import.",
+        description="Trigger a Jira → NexScale live API import.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__.split("Usage")[1] if "Usage" in __doc__ else "",
     )
@@ -212,7 +212,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--target-project-id",
         default=None,
-        help="Import all selected Jira projects into a single existing Boardupscale project.",
+        help="Import all selected Jira projects into a single existing NexScale project.",
     )
     p.add_argument(
         "--dry-run",
@@ -233,16 +233,16 @@ def main() -> None:
     args = parser.parse_args()
 
     # ── Resolve required env vars ──────────────────────────────────────────────
-    base_url = os.environ.get("BOARDUPSCALE_URL", "http://localhost:4000").rstrip("/")
-    email = os.environ.get("BOARDUPSCALE_EMAIL", "")
-    password = os.environ.get("BOARDUPSCALE_PASSWORD", "")
+    base_url = os.environ.get("NEXSCALE_URL", "http://localhost:4000").rstrip("/")
+    email = os.environ.get("NEXSCALE_EMAIL", "")
+    password = os.environ.get("NEXSCALE_PASSWORD", "")
     jira_url = os.environ.get("JIRA_URL", "").rstrip("/")
     jira_username = os.environ.get("JIRA_USERNAME", "")
     jira_api_token = os.environ.get("JIRA_API_TOKEN", "")
 
     missing = [k for k, v in [
-        ("BOARDUPSCALE_EMAIL", email),
-        ("BOARDUPSCALE_PASSWORD", password),
+        ("NEXSCALE_EMAIL", email),
+        ("NEXSCALE_PASSWORD", password),
         ("JIRA_URL", jira_url),
         ("JIRA_USERNAME", jira_username),
         ("JIRA_API_TOKEN", jira_api_token),

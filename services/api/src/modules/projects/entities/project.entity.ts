@@ -56,7 +56,7 @@ export class Project {
 
   /**
    * The original Jira project key (e.g. 'MYPROJ') for projects imported from
-   * Jira. NULL for native Boardupscale projects.
+   * Jira. NULL for native NexScale projects.
    * Set by the migration worker on first import; used on re-migration to locate
    * the existing project and update it instead of creating a duplicate.
    */

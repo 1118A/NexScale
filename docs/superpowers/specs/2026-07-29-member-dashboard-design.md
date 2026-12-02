@@ -6,7 +6,7 @@ Approved by user 2026-07-29. Ready for implementation planning.
 
 ## Background
 
-Boardupscale currently has two dashboards:
+NexScale currently has two dashboards:
 
 1. **Personal dashboard** — `/dashboard`, no role restriction, client-composed from
    granular hooks (`useIssues`, `useProjects`, `useSprints`, `useVelocity`). Shows a

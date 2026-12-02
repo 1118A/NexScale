@@ -1,5 +1,5 @@
 {
-  "name": "boardupscale-api",
+  "name": "nexscale-api",
   "version": "1.0.0",
   "scripts": {
     "build": "nest build",

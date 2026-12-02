@@ -10,7 +10,7 @@ import { ConfigService } from '@nestjs/config';
  * EnterpriseGuard
  *
  * Gates routes behind the ENTERPRISE_ENABLED flag.
- * Self-hosters with a commercial Boardupscale Enterprise licence set
+ * Self-hosters with a commercial NexScale Enterprise licence set
  * ENTERPRISE_ENABLED=true in their environment.
  *
  * Community Edition users receive a clear 403 explaining what to do.
@@ -24,9 +24,9 @@ export class EnterpriseGuard implements CanActivate {
 
     if (!enterpriseEnabled) {
       throw new ForbiddenException(
-        'This feature requires a Boardupscale Enterprise licence. ' +
+        'This feature requires a NexScale Enterprise licence. ' +
           'Set ENTERPRISE_ENABLED=true after obtaining a licence at ' +
-          'https://boardupscale.com/enterprise',
+          'https://nexscale.com/enterprise',
       );
     }
 

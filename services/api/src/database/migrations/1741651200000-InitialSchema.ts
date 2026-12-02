@@ -1,7 +1,7 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
- * Initial schema migration — Boardupscale v1.0.0
+ * Initial schema migration — NexScale v1.0.0
  *
  * Creates every table, index, and constraint required by the 35 TypeORM
  * entities.  Replaces the legacy scripts/init-db.sql bootstrap file.

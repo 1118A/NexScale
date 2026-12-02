@@ -1,6 +1,6 @@
 # Authentication
 
-Boardupscale supports multiple authentication methods. All methods issue the same JWT access + refresh token pair on success.
+NexScale supports multiple authentication methods. All methods issue the same JWT access + refresh token pair on success.
 
 ---
 

@@ -5,12 +5,12 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import axios, { AxiosInstance } from "axios";
 import { z } from "zod";
 
-const API_URL = process.env.BOARDUPSCALE_API_URL ?? "http://localhost:4000/api";
-const API_KEY = process.env.BOARDUPSCALE_API_KEY ?? "";
+const API_URL = process.env.NEXSCALE_API_URL ?? "http://localhost:4000/api";
+const API_KEY = process.env.NEXSCALE_API_KEY ?? "";
 
 if (!API_KEY) {
   process.stderr.write(
-    "Warning: BOARDUPSCALE_API_KEY is not set. Requests will be unauthenticated.\n"
+    "Warning: NEXSCALE_API_KEY is not set. Requests will be unauthenticated.\n"
   );
 }
 
@@ -46,7 +46,7 @@ async function handleError(fn: () => Promise<{ content: { type: "text"; text: st
 }
 
 const server = new McpServer({
-  name: "boardupscale",
+  name: "nexscale",
   version: "1.0.0",
 });
 
@@ -54,7 +54,7 @@ const server = new McpServer({
 
 server.tool(
   "list_projects",
-  "List all projects you have access to in Boardupscale",
+  "List all projects you have access to in NexScale",
   {},
   () =>
     handleError(async () => {

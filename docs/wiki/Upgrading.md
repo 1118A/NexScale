@@ -1,13 +1,13 @@
 # Upgrading
 
-Boardupscale follows **semantic versioning**. Database migrations run automatically on startup — you never need to run SQL manually.
+NexScale follows **semantic versioning**. Database migrations run automatically on startup — you never need to run SQL manually.
 
 ---
 
 ## Standard Upgrade (Docker Compose)
 
 ```bash
-cd /path/to/boardupscale
+cd /path/to/nexscale
 
 # 1. Pull the latest code
 git pull origin main
@@ -55,7 +55,7 @@ curl http://localhost:4000/api/health | jq .version
 
 ## Checking for Updates
 
-Watch the [GitHub Releases](https://github.com/codeupscale/boardupscale/releases) page for new versions and changelogs.
+Watch the [GitHub Releases](https://github.com/1118A/NexScale/releases) page for new versions and changelogs.
 
 Star the repo to get notified of releases.
 
@@ -64,7 +64,7 @@ Star the repo to get notified of releases.
 ## Before Upgrading
 
 1. **Take a backup** — see [Backup & Restore](Backup-and-Restore)
-2. **Read the release notes** — check the [CHANGELOG](https://github.com/codeupscale/boardupscale/blob/main/CHANGELOG.md) for breaking changes
+2. **Read the release notes** — check the [CHANGELOG](https://github.com/1118A/NexScale/blob/main/CHANGELOG.md) for breaking changes
 3. **Check migration notes** — major versions may have database migration requirements
 
 ---

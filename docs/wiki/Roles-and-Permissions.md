@@ -1,6 +1,6 @@
 # Roles & Permissions
 
-Boardupscale uses a granular Role-Based Access Control (RBAC) system with **57 permissions** across **16 resources**. There are 5 organisation-level roles (including Owner), 4 system project roles, and support for unlimited custom roles per organisation.
+NexScale uses a granular Role-Based Access Control (RBAC) system with **57 permissions** across **16 resources**. There are 5 organisation-level roles (including Owner), 4 system project roles, and support for unlimited custom roles per organisation.
 
 > **Source of truth:** This document is generated from a live audit of `services/api/src/database/migrations/1741651200001-SeedData.ts` and `services/api/src/modules/permissions/permissions.service.ts`. Last audited: 2026-05-04.
 

@@ -1,10 +1,10 @@
 {
-  "name": "@boardupscale/mcp-server",
+  "name": "@nexscale/mcp-server",
   "version": "1.0.0",
-  "description": "MCP server for Boardupscale — use from Claude Code, Cursor, or any MCP-compatible AI tool",
+  "description": "MCP server for NexScale — use from Claude Code, Cursor, or any MCP-compatible AI tool",
   "type": "module",
   "bin": {
-    "boardupscale-mcp": "./dist/index.js"
+    "nexscale-mcp": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",

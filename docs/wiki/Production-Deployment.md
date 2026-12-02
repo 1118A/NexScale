@@ -1,6 +1,6 @@
 # Production Deployment
 
-Deploy Boardupscale on a VPS (DigitalOcean, Hetzner, Linode, AWS EC2, etc.) with SSL.
+Deploy NexScale on a VPS (DigitalOcean, Hetzner, Linode, AWS EC2, etc.) with SSL.
 
 ---
 
@@ -21,7 +21,7 @@ Deploy Boardupscale on a VPS (DigitalOcean, Hetzner, Linode, AWS EC2, etc.) with
 
 ```bash
 # Download and run the setup script
-curl -fsSL https://raw.githubusercontent.com/codeupscale/boardupscale/main/deploy/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/1118A/NexScale/main/deploy/setup.sh | bash
 ```
 
 This script:
@@ -46,8 +46,8 @@ newgrp docker
 ### 2. Clone and Configure
 
 ```bash
-git clone https://github.com/codeupscale/boardupscale.git
-cd boardupscale
+git clone https://github.com/1118A/NexScale.git
+cd nexscale
 cp .env.production.example .env
 nano .env
 ```
@@ -115,7 +115,7 @@ docker compose logs -f --tail=50
 # Add to crontab (runs twice daily)
 sudo crontab -e
 
-0 12 * * * /usr/bin/certbot renew --quiet && docker compose -C /path/to/boardupscale exec nginx nginx -s reload
+0 12 * * * /usr/bin/certbot renew --quiet && docker compose -C /path/to/nexscale exec nginx nginx -s reload
 ```
 
 ---
@@ -162,7 +162,7 @@ See [Backup and Restore](Backup-and-Restore) for automated backup scripts.
 
 ## Monitoring
 
-Boardupscale exposes a health check endpoint:
+NexScale exposes a health check endpoint:
 
 ```
 GET /api/health

@@ -185,7 +185,7 @@ export function LoginPage() {
   /* ── Main Login ─────────────────────────────────────────────── */
   return (
     <div className="dark login-gaming-bg min-h-screen flex overflow-hidden">
-      <SEO title="Sign In" description="Sign in to your Boardupscale account." canonical="/login" noIndex />
+      <SEO title="Sign In" description="Sign in to your NexScale account." canonical="/login" noIndex />
 
       {/* Global background orbs */}
       <div className="login-orb login-orb-1" />
@@ -222,7 +222,7 @@ export function LoginPage() {
 
         {/* Footer */}
         <p className="relative z-10 text-white/25 text-xs">
-          © {new Date().getFullYear()} Boardupscale. All rights reserved.
+          © {new Date().getFullYear()} NexScale. All rights reserved.
         </p>
       </div>
 
@@ -241,7 +241,7 @@ export function LoginPage() {
           <div className="login-glass-card rounded-2xl p-8">
             <div className="mb-7">
               <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-              <p className="text-white/42 text-sm mt-1">Sign in to continue to Boardupscale</p>
+              <p className="text-white/42 text-sm mt-1">Sign in to continue to NexScale</p>
             </div>
 
             {/* OAuth buttons — always visible */}

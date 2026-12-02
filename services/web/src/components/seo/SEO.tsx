@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
-const SITE_NAME = 'Boardupscale'
-const BASE_URL = typeof window !== 'undefined' ? window.location.origin : 'https://boardupscale.com'
+const SITE_NAME = 'NexScale'
+const BASE_URL = typeof window !== 'undefined' ? window.location.origin : 'https://nexscale.com'
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
 const DEFAULT_DESCRIPTION =
   'The free, open-source alternative to Jira. Kanban, Scrum, AI duplicate detection, sprint planning, GitHub integration and more — self-hosted or in the cloud.'
@@ -44,7 +44,7 @@ export function SEO({
 
       {/* Twitter / X */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@boardupscale" />
+      <meta name="twitter:site" content="@nexscale" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />

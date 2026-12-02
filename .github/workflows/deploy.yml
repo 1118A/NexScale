@@ -26,7 +26,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/boardupscale
+  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/nexscale
 
 jobs:
   # ── 1. Build & push Docker images ─────────────────────────────────────────
@@ -124,7 +124,7 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
           IMAGE_TAG: ${{ steps.tag.outputs.value }}
-          IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/boardupscale
+          IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/nexscale
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
@@ -360,7 +360,7 @@ jobs:
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           curl -s -X POST "$SLACK_WEBHOOK_URL" \
             -H 'Content-type: application/json' \
-            --data "{\"text\":\"🚨 *BoardUpscale deploy FAILED* — tag \`${{ steps.tag.outputs.value }}\`\nTriggered by: ${{ github.actor }}\nSee: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            --data "{\"text\":\"🚨 *NexScale deploy FAILED* — tag \`${{ steps.tag.outputs.value }}\`\nTriggered by: ${{ github.actor }}\nSee: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
             2>/dev/null || true
 
       - name: Notify Slack on success
@@ -371,6 +371,6 @@ jobs:
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           curl -s -X POST "$SLACK_WEBHOOK_URL" \
             -H 'Content-type: application/json' \
-            --data "{\"text\":\"✅ *BoardUpscale deployed successfully* — tag \`${{ steps.tag.outputs.value }}\`\nTriggered by: ${{ github.actor }}\"}" \
+            --data "{\"text\":\"✅ *NexScale deployed successfully* — tag \`${{ steps.tag.outputs.value }}\`\nTriggered by: ${{ github.actor }}\"}" \
             2>/dev/null || true
 

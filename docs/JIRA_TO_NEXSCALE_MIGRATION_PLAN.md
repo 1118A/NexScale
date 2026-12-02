@@ -1,6 +1,6 @@
-# Jira Cloud → Boardupscale: migration plan (schema, API mapping, production)
+# Jira Cloud → NexScale: migration plan (schema, API mapping, production)
 
-This document ties the **Boardupscale PostgreSQL schema and import pipeline** to **Jira Cloud REST API v3** capabilities, so you can run a controlled production migration (and know what is **not** representable today).
+This document ties the **NexScale PostgreSQL schema and import pipeline** to **Jira Cloud REST API v3** capabilities, so you can run a controlled production migration (and know what is **not** representable today).
 
 **Authoritative references**
 
@@ -10,7 +10,7 @@ This document ties the **Boardupscale PostgreSQL schema and import pipeline** to
 
 ---
 
-## 1. Boardupscale domain model (what we can store)
+## 1. NexScale domain model (what we can store)
 
 The initial migration (`services/api/src/database/migrations/1741651200000-InitialSchema.ts`) and TypeORM entities define the tenant. **Tenant boundary** is `organization_id` on org-scoped rows.
 
@@ -46,7 +46,7 @@ The initial migration (`services/api/src/database/migrations/1741651200000-Initi
 - **Inserts** `issues` (assignee/reporter resolved by **email** → org user id; falls back to importer).
 - **Inserts** `comments` from `fields.comment.comments`.
 - **Sets** `issues.parent_id` from `fields.parent` after all issues inserted (subtasks).
-- **Does not** persist today: `issuelinks` → `issue_links`, attachments, worklogs, components/versions, sprints, watchers, arbitrary custom fields (only hardcoded story points field `customfield_10016` in types), **original Jira issue key** as a durable column (keys are regenerated as `{BoardupscaleProjectKey}-{seq}`).
+- **Does not** persist today: `issuelinks` → `issue_links`, attachments, worklogs, components/versions, sprints, watchers, arbitrary custom fields (only hardcoded story points field `customfield_10016` in types), **original Jira issue key** as a durable column (keys are regenerated as `{NexScaleProjectKey}-{seq}`).
 
 **Python fetcher:** `scripts/jira_cloud_import.py` already requests JQL search with fields including `issuelinks` — but the **worker does not consume** them yet.
 
@@ -56,7 +56,7 @@ The initial migration (`services/api/src/database/migrations/1741651200000-Initi
 
 ### 2.1 Identity & membership
 
-| Jira | Boardupscale | Status / gap |
+| Jira | NexScale | Status / gap |
 |------|----------------|--------------|
 | Jira users (group members, assignees) | `users` | Emails often **hidden** by Jira privacy; use **invites**, **synthetic emails**, or **admin** APIs. Script: `scripts/jira_sync_org_members_to_db.py` |
 | Project role actors | `project_members` | Partially covered by `scripts/jira_full_org_import.py` (API + project membership) |
@@ -64,16 +64,16 @@ The initial migration (`services/api/src/database/migrations/1741651200000-Initi
 
 ### 2.2 Projects & configuration
 
-| Jira | Boardupscale | Notes |
+| Jira | NexScale | Notes |
 |------|----------------|-------|
 | `GET /rest/api/3/project/{key}` | `projects` | Name, key, description, project type |
 | Components | `components` + `issue_components` | **Gap** in worker — add import pass |
 | Versions | `versions` + `issue_versions` | **Gap** |
-| Boards | No dedicated `boards` table in initial schema | **Gap** — Boardupscale boards may be derived from UI; confirm product model |
+| Boards | No dedicated `boards` table in initial schema | **Gap** — NexScale boards may be derived from UI; confirm product model |
 
 ### 2.3 Issues & work
 
-| Jira | Boardupscale | Status |
+| Jira | NexScale | Status |
 |------|----------------|--------|
 | `POST /rest/api/3/search/jql` | `issues` | **Implemented** via export JSON + worker |
 | Issue types | `issues.type` | Mapped in worker (`ISSUE_TYPE_MAP`) |
@@ -86,7 +86,7 @@ The initial migration (`services/api/src/database/migrations/1741651200000-Initi
 | Parent / subtask | `issues.parent_id` | Yes |
 | Issue links | `issue_links` | **Fetched in Python, not imported in worker** |
 | Comments | `comments` | Yes |
-| Attachments | `attachments` + blob storage | **Gap** — need `GET /rest/api/3/attachment/content/{id}` + upload to Boardupscale |
+| Attachments | `attachments` + blob storage | **Gap** — need `GET /rest/api/3/attachment/content/{id}` + upload to NexScale |
 | Worklogs | `work_logs` | **Gap** |
 | Watchers | `issue_watchers` | **Gap** |
 
@@ -125,7 +125,7 @@ The [JQL REST API group](https://developer.atlassian.com/cloud/jira/platform/res
 
 1. **Preserve Jira key**: add `issues.external_ref` or `metadata` JSONB + migration (or store in `projects.settings` map `jiraKey → uuid`).
 2. **Issue links**: map `issuelinks` → `issue_links` after issues inserted.
-3. **Attachments**: download + Boardupscale file upload API (if available) or DB `attachments` + blob.
+3. **Attachments**: download + NexScale file upload API (if available) or DB `attachments` + blob.
 4. **Worklogs**: `work_logs` rows.
 5. **Components & fix versions**: populate `components`, `versions`, join tables.
 6. **Sprints**: Jira Agile API (`/rest/agile/1.0/board`, `sprint`) — map to `sprints` + `issues.sprint_id`.

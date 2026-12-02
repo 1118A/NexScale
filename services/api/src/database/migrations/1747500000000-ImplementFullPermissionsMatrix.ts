@@ -3,7 +3,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
 /**
  * ImplementFullPermissionsMatrix
  *
- * Aligns the DB roles & permissions model with BoardUpscale_Roles_Permissions_v3.csv (O1–O34, P1–P61).
+ * Aligns the DB roles & permissions model with NexScale_Roles_Permissions_v3.csv (O1–O34, P1–P61).
  *
  * Changes:
  *  1. Insert all 32 granular org-level permissions (organization:*)

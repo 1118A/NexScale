@@ -14,7 +14,7 @@
 
 All commands run from:
 ```
-/path/to/boardupscale/.worktrees/ui-ux-overhaul/services/web
+/path/to/nexscale/.worktrees/ui-ux-overhaul/services/web
 ```
 
 ---

@@ -1,9 +1,9 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 /**
- * ManagerRoleToAdmin — removes the 'Manager' system role from Boardupscale.
+ * ManagerRoleToAdmin — removes the 'Manager' system role from NexScale.
  *
- * The CSV spec (BoardUpscale_Roles_Permissions_v3.csv) defines exactly four
+ * The CSV spec (NexScale_Roles_Permissions_v3.csv) defines exactly four
  * roles: Owner, Admin, Member, Viewer.  'Manager' is not specified and is
  * being retired.
  *

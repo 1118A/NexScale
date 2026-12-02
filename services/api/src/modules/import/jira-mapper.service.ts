@@ -69,7 +69,7 @@ export interface JiraExport {
 }
 
 /**
- * Mapped issue ready for insertion into Boardupscale.
+ * Mapped issue ready for insertion into NexScale.
  */
 export interface MappedIssue {
   jiraKey: string;
@@ -117,7 +117,7 @@ export class JiraMapperService {
   private readonly logger = new Logger(JiraMapperService.name);
 
   /**
-   * Jira issue type name -> Boardupscale issue type.
+   * Jira issue type name -> NexScale issue type.
    */
   private static readonly ISSUE_TYPE_MAP: Record<string, string> = {
     story: 'story',
@@ -132,7 +132,7 @@ export class JiraMapperService {
   };
 
   /**
-   * Jira priority name (lowercased) -> Boardupscale priority.
+   * Jira priority name (lowercased) -> NexScale priority.
    */
   private static readonly PRIORITY_MAP: Record<string, string> = {
     highest: 'critical',
@@ -148,7 +148,7 @@ export class JiraMapperService {
   };
 
   /**
-   * Jira status category key -> Boardupscale status category.
+   * Jira status category key -> NexScale status category.
    */
   private static readonly STATUS_CATEGORY_MAP: Record<string, string> = {
     new: 'todo',
@@ -158,7 +158,7 @@ export class JiraMapperService {
   };
 
   /**
-   * Status category -> default color in Boardupscale.
+   * Status category -> default color in NexScale.
    */
   private static readonly STATUS_CATEGORY_COLORS: Record<string, string> = {
     todo: '#6B7280',
@@ -203,7 +203,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Map a Jira issue type name to a Boardupscale type.
+   * Map a Jira issue type name to a NexScale type.
    */
   mapIssueType(jiraTypeName: string | undefined): string {
     if (!jiraTypeName) return 'task';
@@ -212,7 +212,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Map a Jira priority name to a Boardupscale priority.
+   * Map a Jira priority name to a NexScale priority.
    */
   mapPriority(jiraPriorityName: string | undefined): string {
     if (!jiraPriorityName) return 'medium';
@@ -221,7 +221,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Map a Jira status category key to a Boardupscale status category.
+   * Map a Jira status category key to a NexScale status category.
    */
   mapStatusCategory(jiraCategoryKey: string | undefined): string {
     if (!jiraCategoryKey) return 'todo';
@@ -230,7 +230,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Get the color for a Boardupscale status category.
+   * Get the color for a NexScale status category.
    */
   getStatusColor(category: string): string {
     return JiraMapperService.STATUS_CATEGORY_COLORS[category] || '#6B7280';
@@ -252,7 +252,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Map a single Jira issue to the Boardupscale-ready structure.
+   * Map a single Jira issue to the NexScale-ready structure.
    */
   mapIssue(jiraIssue: JiraIssue): MappedIssue {
     const fields = (jiraIssue.fields || {}) as JiraIssue['fields'];
@@ -341,7 +341,7 @@ export class JiraMapperService {
   }
 
   /**
-   * Match Jira user emails to existing Boardupscale users in the organization.
+   * Match Jira user emails to existing NexScale users in the organization.
    * Returns a map: email (lowercase) -> userId.
    */
   async matchUsers(

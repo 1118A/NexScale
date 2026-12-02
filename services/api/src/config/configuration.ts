@@ -38,7 +38,7 @@ export default () => ({
     // Optional: the endpoint the BROWSER uses to PUT/GET objects via presigned
     // URLs. Internal compose networking uses `minio:9000` which isn't reachable
     // from a user's browser — set this to the public host (e.g.
-    // `https://s3.boardupscale.com`) in prod. Falls back to the internal URL.
+    // `https://s3.nexscale.com`) in prod. Falls back to the internal URL.
     publicEndpoint: process.env.S3_PUBLIC_ENDPOINT || '',
     // MinIO requires path-style (http://minio/bucket/key). Real AWS S3 prefers
     // virtual-hosted-style (http://bucket.s3.amazonaws.com/key). Default=true
@@ -69,7 +69,7 @@ export default () => ({
     port: parseInt(process.env.SMTP_PORT, 10) || 1025,
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.SMTP_FROM || 'noreply@boardupscale.com',
+    from: process.env.SMTP_FROM || 'noreply@nexscale.com',
   },
   ai: {
     enabled: process.env.AI_ENABLED === 'true',
@@ -81,7 +81,7 @@ export default () => ({
   },
   saml: {
     entryPoint: process.env.SAML_ENTRY_POINT || '',
-    issuer: process.env.SAML_ISSUER || 'boardupscale',
+    issuer: process.env.SAML_ISSUER || 'nexscale',
     cert: process.env.SAML_CERT || '',
     callbackUrl: process.env.SAML_CALLBACK_URL || 'http://localhost:4000/api/auth/saml/callback',
   },
@@ -114,6 +114,6 @@ export default () => ({
   // Set TELEMETRY_ENABLED=false to opt out completely.
   telemetry: {
     enabled: process.env.TELEMETRY_ENABLED !== 'false',
-    endpoint: process.env.TELEMETRY_ENDPOINT || 'https://telemetry.boardupscale.com/ping',
+    endpoint: process.env.TELEMETRY_ENDPOINT || 'https://telemetry.nexscale.com/ping',
   },
 });

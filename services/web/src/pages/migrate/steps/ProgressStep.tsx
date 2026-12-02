@@ -285,7 +285,7 @@ export function ProgressStep({ payload, onComplete, initialRunId, onReset }: Pro
   useEffect(() => {
     const err = statusError as any
     if (err?.response?.status === 404 && onReset) {
-      sessionStorage.removeItem('boardupscale_active_migration')
+      sessionStorage.removeItem('nexscale_active_migration')
       onReset()
     }
   }, [statusError, onReset])
@@ -690,7 +690,7 @@ export function ProgressStep({ payload, onComplete, initialRunId, onReset }: Pro
                   if (!runId) return
                   await cancelMutation.mutateAsync(runId)
                   setCancelDialogOpen(false)
-                  sessionStorage.removeItem('boardupscale_active_migration')
+                  sessionStorage.removeItem('nexscale_active_migration')
                   window.location.href = '/settings/migrate/jira'
                 }}
               >

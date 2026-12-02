@@ -1125,7 +1125,7 @@ Expected: No errors
 - [ ] **Step 2: Build Docker image**
 
 ```bash
-cd services/web && docker build --build-arg VITE_POSTHOG_KEY=phc_Nn2GYJdwXB6W7Us0yushtLOvvJ8373wq1jK1XMDjidt --build-arg VITE_POSTHOG_HOST=https://us.i.posthog.com -t ghcr.io/codeupscale/boardupscale-web:skeleton . 
+cd services/web && docker build --build-arg VITE_POSTHOG_KEY=phc_Nn2GYJdwXB6W7Us0yushtLOvvJ8373wq1jK1XMDjidt --build-arg VITE_POSTHOG_HOST=https://us.i.posthog.com -t ghcr.io/1118a/nexscale-web:skeleton .
 ```
 
 - [ ] **Step 3: Deploy**
@@ -1145,6 +1145,6 @@ git push origin fix/rbac-permissions-audit
 - [ ] **Step 5: Verify production**
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}" https://app.boardupscale.com
+curl -s -o /dev/null -w "%{http_code}" https://app.nexscale.com
 ```
 Expected: 200

@@ -3,7 +3,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
 /**
  * Adds `locked_fields` (TEXT[]) to the `issues` table.
  *
- * When a user manually edits a migrated Jira issue in Boardupscale, the
+ * When a user manually edits a migrated Jira issue in NexScale, the
  * updated field name is appended to this array by the issues service.
  * The Jira migration worker reads this array and uses CASE WHEN to skip
  * overwriting manually-edited fields during re-migration.

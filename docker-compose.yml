@@ -9,7 +9,7 @@ services:
       - api
       - web
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   web:
@@ -22,7 +22,7 @@ services:
     depends_on:
       - api
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   api:
@@ -45,7 +45,7 @@ services:
       - JWT_REFRESH_EXPIRY=7d
       - SMTP_HOST=mailhog
       - SMTP_PORT=1025
-      - SMTP_FROM=noreply@boardupscale.local
+      - SMTP_FROM=noreply@nexscale.local
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8091}
       - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:8091}
       - PORT=4000
@@ -64,7 +64,7 @@ services:
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
       - GITHUB_APP_WEBHOOK_SECRET=${GITHUB_APP_WEBHOOK_SECRET:-}
       - SAML_ENTRY_POINT=${SAML_ENTRY_POINT:-}
-      - SAML_ISSUER=${SAML_ISSUER:-boardupscale}
+      - SAML_ISSUER=${SAML_ISSUER:-nexscale}
       - SAML_CERT=${SAML_CERT:-}
       - SAML_CALLBACK_URL=${SAML_CALLBACK_URL:-}
       - ENTERPRISE_ENABLED=${ENTERPRISE_ENABLED:-false}
@@ -77,7 +77,7 @@ services:
       minio:
         condition: service_started
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   worker:
@@ -97,7 +97,7 @@ services:
       - MINIO_BUCKET=boardupscale
       - SMTP_HOST=mailhog
       - SMTP_PORT=1025
-      - SMTP_FROM=noreply@boardupscale.local
+      - SMTP_FROM=noreply@nexscale.local
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8091}
       - AI_ENABLED=${AI_ENABLED:-false}
       - AI_PROVIDER=${AI_PROVIDER:-openai}
@@ -113,7 +113,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   postgres:
@@ -127,7 +127,7 @@ services:
     ports:
       - '5435:5432'
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U boardupscale']
@@ -142,7 +142,7 @@ services:
     ports:
       - '6381:6379'
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
@@ -161,7 +161,7 @@ services:
     ports:
       - '9202:9200'
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   minio:
@@ -176,7 +176,7 @@ services:
       - '9010:9000'
       - '9011:9001'
     networks:
-      - boardupscale
+      - nexscale
     restart: unless-stopped
 
   mailhog:
@@ -185,7 +185,7 @@ services:
       - '1027:1025'
       - '8026:8025'
     networks:
-      - boardupscale
+      - nexscale
 
 volumes:
   postgres_data:
@@ -194,5 +194,5 @@ volumes:
   minio_data:
 
 networks:
-  boardupscale:
+  nexscale:
     driver: bridge

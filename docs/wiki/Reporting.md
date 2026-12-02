@@ -1,6 +1,6 @@
 # Reporting
 
-Boardupscale includes a full suite of agile and project reports. All reports are available under **Project → Reports**.
+NexScale includes a full suite of agile and project reports. All reports are available under **Project → Reports**.
 
 ---
 

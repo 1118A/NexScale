@@ -1,6 +1,6 @@
-# Contributing to Boardupscale
+# Contributing to NexScale
 
-Thank you for your interest in contributing! Boardupscale is built by the community, for the community. Every contribution — whether it's a bug report, a documentation fix, or a new feature — is genuinely appreciated.
+Thank you for your interest in contributing! NexScale is built by the community, for the community. Every contribution — whether it's a bug report, a documentation fix, or a new feature — is genuinely appreciated.
 
 ---
 
@@ -27,11 +27,11 @@ Be respectful. We follow the [Contributor Covenant](https://www.contributor-cove
 ## How to Report a Bug
 
 1. **Search existing issues first** — your bug may already be reported.
-2. If not, open a [Bug Report](https://github.com/codeupscale/boardupscale/issues/new?template=bug_report.yml).
+2. If not, open a [Bug Report](https://github.com/1118A/NexScale/issues/new?template=bug_report.yml).
 3. Include:
    - Steps to reproduce (minimal and specific)
    - Expected behaviour vs actual behaviour
-   - Boardupscale version / commit hash
+   - NexScale version / commit hash
    - Logs (from `docker compose logs api` or `docker compose logs worker`)
    - Operating system and Docker version
 
@@ -41,8 +41,8 @@ Be respectful. We follow the [Contributor Covenant](https://www.contributor-cove
 
 ## How to Request a Feature
 
-1. Search [existing issues and discussions](https://github.com/codeupscale/boardupscale/discussions) to avoid duplicates.
-2. Open a [Feature Request](https://github.com/codeupscale/boardupscale/issues/new?template=feature_request.yml) and describe:
+1. Search [existing issues and discussions](https://github.com/1118A/NexScale/discussions) to avoid duplicates.
+2. Open a [Feature Request](https://github.com/1118A/NexScale/issues/new?template=feature_request.yml) and describe:
    - The problem you're trying to solve
    - Your proposed solution
    - Any alternatives you considered
@@ -61,8 +61,8 @@ Be respectful. We follow the [Contributor Covenant](https://www.contributor-cove
 
 ```bash
 # 1. Fork and clone
-git clone https://github.com/YOUR_FORK/boardupscale.git
-cd boardupscale
+git clone https://github.com/YOUR_FORK/nexscale.git
+cd nexscale
 
 # 2. Configure environment
 cp .env.example .env
@@ -233,4 +233,4 @@ Coverage target is **80%+**. New code without tests will not be merged.
 
 ## Questions?
 
-Open a [Discussion](https://github.com/codeupscale/boardupscale/discussions) — we're happy to help.
+Open a [Discussion](https://github.com/1118A/NexScale/discussions) — we're happy to help.

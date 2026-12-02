@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jira Cloud → Boardupscale PostgreSQL: sync site members into `users` for one organization.
+Jira Cloud → NexScale PostgreSQL: sync site members into `users` for one organization.
 
 Schema (see services/api InitialSchema migration):
   - Members are `users` rows with `organization_id` = target org UUID (no separate org_members table).
@@ -10,7 +10,7 @@ Schema (see services/api InitialSchema migration):
 Required env:
   JIRA_URL, JIRA_USERNAME, JIRA_API_TOKEN
   DATABASE_URL  (postgresql://...)
-  BOARDUPSCALE_ORG_ID  (UUID of the Boardupscale organization)
+  NEXSCALE_ORG_ID  (UUID of the NexScale organization)
 
 Optional env:
   JIRA_MEMBERS_GROUP_NAME   default: jira-software-users-codeupscale
@@ -19,7 +19,7 @@ Optional env:
 Examples:
   pip install -r scripts/requirements-jira-sync.txt
   export DATABASE_URL=postgresql://user:pass@localhost:5433/boardupscale
-  export BOARDUPSCALE_ORG_ID=edebd4d2-469e-45ec-8a04-122eebc2f244
+  export NEXSCALE_ORG_ID=edebd4d2-469e-45ec-8a04-122eebc2f244
   export JIRA_URL=https://codeupscale.atlassian.net JIRA_USERNAME=... JIRA_API_TOKEN=...
   python3 scripts/jira_sync_org_members_to_db.py --dry-run
   python3 scripts/jira_sync_org_members_to_db.py
@@ -347,11 +347,11 @@ def load_site_admin_ids(group_name: str) -> set[str]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Sync Jira Cloud group members into Boardupscale users table.")
+    ap = argparse.ArgumentParser(description="Sync Jira Cloud group members into NexScale users table.")
     ap.add_argument(
         "--org-id",
-        default=os.environ.get("BOARDUPSCALE_ORG_ID"),
-        help="Boardupscale organization UUID (or env BOARDUPSCALE_ORG_ID)",
+        default=os.environ.get("NEXSCALE_ORG_ID"),
+        help="NexScale organization UUID (or env NEXSCALE_ORG_ID)",
     )
     ap.add_argument(
         "--members-group",
@@ -361,7 +361,7 @@ def main() -> None:
     ap.add_argument(
         "--site-admins-group",
         default=os.environ.get("JIRA_SITE_ADMINS_GROUP_NAME", "site-admins"),
-        help="Jira group name for site admins → role admin in Boardupscale",
+        help="Jira group name for site admins → role admin in NexScale",
     )
     ap.add_argument(
         "--include-apps",
@@ -372,7 +372,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if not args.org_id:
-        raise SystemExit("--org-id or BOARDUPSCALE_ORG_ID is required")
+        raise SystemExit("--org-id or NEXSCALE_ORG_ID is required")
     org_id = args.org_id.strip()
 
     if "JIRA_URL" not in os.environ:

@@ -1,6 +1,6 @@
 # MCP Server
 
-Boardupscale includes a hosted **Model Context Protocol (MCP)** endpoint. AI tools such as **Claude Code** and **Cursor** can use it to read your tickets, add comments, and (with a write-enabled token) create and edit tickets. There is nothing to install: every Boardupscale deployment serves MCP at `https://<your-domain>/api/mcp`.
+NexScale includes a hosted **Model Context Protocol (MCP)** endpoint. AI tools such as **Claude Code** and **Cursor** can use it to read your tickets, add comments, and (with a write-enabled token) create and edit tickets. There is nothing to install: every NexScale deployment serves MCP at `https://<your-domain>/api/mcp`.
 
 ---
 
@@ -20,7 +20,7 @@ Boardupscale includes a hosted **Model Context Protocol (MCP)** endpoint. AI too
 
 ### 1. Create a personal MCP token
 
-1. Sign in to Boardupscale.
+1. Sign in to NexScale.
 2. Go to **Settings → AI / MCP**.
 3. Enter a name (for example "Claude Code on laptop") and choose an expiry.
 4. Optionally turn on **Allow creating & editing tickets** to give the token write access.
@@ -34,7 +34,7 @@ Any organization member can create tokens for themselves. Each token lasts at mo
 **Claude Code**
 
 ```bash
-claude mcp add --transport http boardupscale https://<your-domain>/api/mcp --header "Authorization: Bearer bu_mcp_…"
+claude mcp add --transport http nexscale https://<your-domain>/api/mcp --header "Authorization: Bearer bu_mcp_…"
 ```
 
 **Cursor** (`~/.cursor/mcp.json`) and other clients configured with JSON:
@@ -42,7 +42,7 @@ claude mcp add --transport http boardupscale https://<your-domain>/api/mcp --hea
 ```json
 {
   "mcpServers": {
-    "boardupscale": {
+    "nexscale": {
       "url": "https://<your-domain>/api/mcp",
       "headers": { "Authorization": "Bearer bu_mcp_…" }
     }

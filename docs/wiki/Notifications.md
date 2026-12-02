@@ -1,6 +1,6 @@
 # In-App Notifications System
 
-Boardupscale delivers multi-tenant in-app notifications with real-time WebSocket delivery, optional sounds, and a hybrid sync/BullMQ fan-out path.
+NexScale delivers multi-tenant in-app notifications with real-time WebSocket delivery, optional sounds, and a hybrid sync/BullMQ fan-out path.
 
 ---
 
@@ -117,7 +117,7 @@ Settings UI: **User Settings → Notifications**.
 
 ### Multi-tab dedupe (same browser profile)
 
-When multiple Boardupscale tabs are open:
+When multiple NexScale tabs are open:
 
 1. **Every tab** updates inbox list + unread badge from `notification:new`.
 2. **Only one tab** claims toast + sound via `localStorage` lock + `BroadcastChannel` (`notification-tab-coordinator.ts`).
@@ -172,8 +172,8 @@ Auth: JWT. All list/read mutations scoped by `@OrgId()`.
 
 ## Known follow-ups (not in this delivery)
 
-1. **Desktop Notification API** — OS toast + sound when Boardupscale tab is open but the user is in another window/app (e.g. Slack). In-tab MP3 cannot reliably play from a background Chrome window.
-2. **Web Push + service worker** — alerts when the Boardupscale tab is fully closed.
+1. **Desktop Notification API** — OS toast + sound when NexScale tab is open but the user is in another window/app (e.g. Slack). In-tab MP3 cannot reliably play from a background Chrome window.
+2. **Web Push + service worker** — alerts when the NexScale tab is fully closed.
 3. Remove legacy unused worker job types that still insert stale notification types if enqueued from older paths.
 
 ---

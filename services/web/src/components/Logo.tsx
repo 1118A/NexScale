@@ -57,7 +57,7 @@ export function Logo({ size = 'md', variant = 'full', className }: LogoProps) {
           <rect width="32" height="32" fill="url(#bu-sheen)" />
         </g>
 
-        {/* Kanban bars — ascending left-to-right (board + upscale concept) */}
+        {/* Kanban bars — ascending left-to-right (nex + scale concept) */}
         <rect x="6"    y="20" width="5" height="7"  rx="1.5" fill="white" fillOpacity="0.42" />
         <rect x="13.5" y="14" width="5" height="13" rx="1.5" fill="white" fillOpacity="0.70" />
         <rect x="21"   y="8"  width="5" height="19" rx="1.5" fill="white" />
@@ -69,8 +69,8 @@ export function Logo({ size = 'md', variant = 'full', className }: LogoProps) {
 
       {variant === 'full' && (
         <span className={cn('font-bold tracking-tight select-none', textSize)}>
-          <span className="text-foreground">Board</span>
-          <span className="logo-upscale-text">upscale</span>
+          <span className="text-foreground">Nex</span>
+          <span className="logo-nexscale-text">Scale</span>
         </span>
       )}
     </div>

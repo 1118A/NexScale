@@ -1,4 +1,4 @@
-# Boardupscale — Upsy AI Project Manager
+# NexScale — Upsy AI Project Manager
 ## Provider Selection & Cost Estimation Report
 
 **Date:** April 10, 2026
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-This report evaluates AI LLM providers to power Boardupscale's "Upsy AI Project Manager" — a super agent capable of codebase/doc research, sprint creation, ticket generation, backlog grooming, standup summaries, and intelligent chat across all customer projects.
+This report evaluates AI LLM providers to power NexScale's "Upsy AI Project Manager" — a super agent capable of codebase/doc research, sprint creation, ticket generation, backlog grooming, standup summaries, and intelligent chat across all customer projects.
 
 **Recommendation:** A **tiered multi-model strategy** using **Google Gemini 2.5 Flash** (complex reasoning) + **OpenAI GPT-4.1-nano** (structured output) + **OpenAI text-embedding-3-small** (embeddings).
 
@@ -251,7 +251,7 @@ FALLBACK LLM:               OpenAI GPT-4.1-mini         — $0.40/$1.60 per 1M t
 2. **Context:** Both Gemini 2.5 Flash and GPT-4.1-nano support 1M token context — essential for codebase/doc analysis
 3. **Quality:** Gemini 2.5 Flash matches GPT-4o quality on reasoning benchmarks at 1/10th the cost
 4. **Structured output:** GPT-4.1-nano has native JSON mode — perfect for generating sprint/ticket schemas
-5. **Already built:** Boardupscale already has OpenAI + Gemini providers implemented in the codebase
+5. **Already built:** NexScale already has OpenAI + Gemini providers implemented in the codebase
 6. **Free dev tier:** Google offers generous free tier for development and testing
 7. **Scalable:** Linear cost scaling with volume discounts at higher tiers
 8. **No vendor lock-in:** Provider abstraction layer already exists — can swap models without code changes
@@ -267,4 +267,4 @@ FALLBACK LLM:               OpenAI GPT-4.1-mini         — $0.40/$1.60 per 1M t
 
 ---
 
-*Report prepared for Boardupscale engineering team. Prices based on published API rates as of April 2026. Actual costs may vary based on usage patterns, caching effectiveness, and provider pricing changes.*
+*Report prepared for NexScale engineering team. Prices based on published API rates as of April 2026. Actual costs may vary based on usage patterns, caching effectiveness, and provider pricing changes.*

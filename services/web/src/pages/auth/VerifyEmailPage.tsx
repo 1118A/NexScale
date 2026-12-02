@@ -93,7 +93,7 @@ export function VerifyEmailPage() {
               </div>
               <h2 className="text-xl font-bold text-white mb-3">Email verified!</h2>
               <p className="text-sm text-white/50 leading-relaxed mb-2">
-                Your email has been verified. You now have full access to Boardupscale.
+                Your email has been verified. You now have full access to NexScale.
               </p>
               <p className="text-xs text-white/30 mb-7">
                 Redirecting to login in {countdown} second{countdown !== 1 ? 's' : ''}…

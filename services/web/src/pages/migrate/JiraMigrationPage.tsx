@@ -128,7 +128,7 @@ export function JiraMigrationPage() {
     }
 
     if (!isOAuth && !oauthErr) {
-      const saved = sessionStorage.getItem('boardupscale_active_migration')
+      const saved = sessionStorage.getItem('nexscale_active_migration')
       if (saved) {
         try {
           const savedPayload: StartMigrationPayload = JSON.parse(saved)
@@ -138,7 +138,7 @@ export function JiraMigrationPage() {
             setStep(4)
           }
         } catch {
-          sessionStorage.removeItem('boardupscale_active_migration')
+          sessionStorage.removeItem('nexscale_active_migration')
         }
       }
     }
@@ -180,18 +180,18 @@ export function JiraMigrationPage() {
       options: config.options,
     }
     setMigrationPayload(payload)
-    sessionStorage.setItem('boardupscale_active_migration', JSON.stringify(payload))
+    sessionStorage.setItem('nexscale_active_migration', JSON.stringify(payload))
     setStep(4)
   }
 
   function handleComplete(runId: string) {
-    sessionStorage.removeItem('boardupscale_active_migration')
+    sessionStorage.removeItem('nexscale_active_migration')
     setCompletedRunId(runId)
     setStep(5)
   }
 
   function handleReset() {
-    sessionStorage.removeItem('boardupscale_active_migration')
+    sessionStorage.removeItem('nexscale_active_migration')
     setMigrationPayload(null)
     setConnectResult(null)
     setConnectionId(null)
@@ -282,7 +282,7 @@ export function JiraMigrationPage() {
             Migrate from Jira
           </h1>
           <p className="mt-2 text-muted-foreground text-sm sm:text-base">
-            Import your projects, issues, sprints, and team members into Boardupscale.
+            Import your projects, issues, sprints, and team members into NexScale.
           </p>
         </div>
 

@@ -244,7 +244,7 @@ function PreviewStep({
           Preview Import
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Review the data that will be imported into Boardupscale
+          Review the data that will be imported into NexScale
         </p>
       </div>
 
@@ -329,7 +329,7 @@ function PreviewStep({
                       Email
                     </th>
                     <th className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground">
-                      Boardupscale User
+                      NexScale User
                     </th>
                   </tr>
                 </thead>

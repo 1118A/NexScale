@@ -435,7 +435,7 @@ export function PreviewStep({
           What would you like to import?
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Select the projects and team members to migrate into Boardupscale.
+          Select the projects and team members to migrate into NexScale.
         </p>
       </div>
 

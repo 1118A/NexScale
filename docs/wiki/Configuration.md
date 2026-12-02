@@ -40,7 +40,7 @@ These must be set before starting the app in any environment.
 | `SMTP_PORT` | `1025` | SMTP port |
 | `SMTP_USER` | — | SMTP username |
 | `SMTP_PASS` | — | SMTP password |
-| `SMTP_FROM` | `noreply@boardupscale.com` | From address for all emails |
+| `SMTP_FROM` | `noreply@nexscale.com` | From address for all emails |
 | `SMTP_SECURE` | `false` | Use TLS (`true` for port 465) |
 
 For production use Gmail, SendGrid, Resend, or any SMTP provider.
@@ -53,9 +53,9 @@ For production use Gmail, SendGrid, Resend, or any SMTP provider.
 |----------|---------|-------------|
 | `MINIO_ENDPOINT` | `minio` | MinIO/S3 hostname |
 | `MINIO_PORT` | `9000` | MinIO/S3 port |
-| `MINIO_ACCESS_KEY` | `boardupscale` | Access key |
-| `MINIO_SECRET_KEY` | `boardupscale` | Secret key |
-| `MINIO_BUCKET` | `boardupscale` | Bucket name |
+| `MINIO_ACCESS_KEY` | `nexscale` | Access key |
+| `MINIO_SECRET_KEY` | `nexscale` | Secret key |
+| `MINIO_BUCKET` | `nexscale` | Bucket name |
 | `MINIO_USE_SSL` | `false` | Use HTTPS for MinIO |
 
 For AWS S3, point `MINIO_ENDPOINT` to `s3.amazonaws.com` and set your IAM credentials.

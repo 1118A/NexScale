@@ -2,7 +2,7 @@
 
 ## Problem
 
-Every page in Boardupscale shows a single centered spinner (`<LoadingPage />`) while data loads. This blanks the entire screen, feels slow, and provides no sense of what content is coming. 14 pages do a full-page blank; 8 more show inline spinners. Component-level loading is inconsistent — at least 5 different ad-hoc spinner patterns exist.
+Every page in NexScale shows a single centered spinner (`<LoadingPage />`) while data loads. This blanks the entire screen, feels slow, and provides no sense of what content is coming. 14 pages do a full-page blank; 8 more show inline spinners. Component-level loading is inconsistent — at least 5 different ad-hoc spinner patterns exist.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 # Telemetry
 
-Boardupscale sends a single anonymous ping to `telemetry.boardupscale.com` on startup.
+NexScale sends a single anonymous ping to `telemetry.nexscale.com` on startup.
 
 ---
 
@@ -61,5 +61,5 @@ You'll see this in the logs on startup:
 - The ping is fired once on startup (not on every request)
 - It is completely **fire-and-forget** — if the request fails or times out, the API starts normally
 - Timeout: 5 seconds
-- The telemetry endpoint only accepts POST requests from Boardupscale
+- The telemetry endpoint only accepts POST requests from NexScale
 - No data is sold or shared with third parties

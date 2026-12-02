@@ -394,7 +394,7 @@ async function processJiraImport(job: Job, db: Pool): Promise<void> {
   const BATCH_SIZE = 50;
   let processed = 0;
   const errors: string[] = [];
-  // Map Jira key -> Boardupscale issue ID (for parent/subtask linking)
+  // Map Jira key -> NexScale issue ID (for parent/subtask linking)
   const jiraKeyToIssueId: Record<string, string> = {};
   // Collect every org-user ID referenced as assignee/reporter so we can add
   // them all to project_members at the end (Gap 1 fix).
@@ -898,7 +898,7 @@ async function fetchJiraOrgUsers(
 }
 
 /**
- * Upsert Jira users into the Boardupscale users table as inactive placeholder
+ * Upsert Jira users into the NexScale users table as inactive placeholder
  * accounts so that assignee/reporter links resolve correctly.
  * Returns an updated email→userId map.
  */
@@ -1024,7 +1024,7 @@ async function processJiraApiImport(job: Job, db: Pool): Promise<void> {
 
   // ── 3b. Fetch all Jira org users and upsert as placeholder DB accounts ───────
   // This ensures assignee/reporter fields resolve to a real user ID even when the
-  // Jira user has not yet signed up to Boardupscale. Fetches via action=browse
+  // Jira user has not yet signed up to NexScale. Fetches via action=browse
   // equivalent: /rest/api/3/users/search (all active Atlassian account users).
   console.log(`[ImportWorker] Fetching Jira org members to pre-populate user map...`);
   try {
@@ -1093,7 +1093,7 @@ async function processJiraApiImport(job: Job, db: Pool): Promise<void> {
       // Non-fatal — use key as name
     }
 
-    // ── 4c. Determine target Boardupscale project ────────────────────────────
+    // ── 4c. Determine target NexScale project ────────────────────────────
     let bsProjectId = targetProjectId;
     let bsProjectKey: string;
 

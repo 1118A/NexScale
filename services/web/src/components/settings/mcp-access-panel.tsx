@@ -30,7 +30,7 @@ function mcpUrl() {
 
 function buildSnippets(url: string, token: string) {
   const jsonConfig = JSON.stringify(
-    { mcpServers: { boardupscale: { url, headers: { Authorization: `Bearer ${token}` } } } },
+    { mcpServers: { nexscale: { url, headers: { Authorization: `Bearer ${token}` } } } },
     null,
     2,
   )
@@ -38,7 +38,7 @@ function buildSnippets(url: string, token: string) {
     {
       id: 'claude-code',
       label: 'Claude Code',
-      code: `claude mcp add --transport http boardupscale ${url} --header "Authorization: Bearer ${token}"`,
+      code: `claude mcp add --transport http nexscale ${url} --header "Authorization: Bearer ${token}"`,
     },
     { id: 'json', label: 'Cursor (~/.cursor/mcp.json) and other JSON-configured clients', code: jsonConfig },
   ]
@@ -103,7 +103,7 @@ export function McpAccessPanel() {
   return (
     <div className="space-y-6 max-w-2xl">
       <p className="text-sm text-muted-foreground">
-        Connect AI assistants such as Claude Code or Cursor to Boardupscale over MCP.
+        Connect AI assistants such as Claude Code or Cursor to NexScale over MCP.
         Tokens can read the projects, issues, sprints, boards and linked pull requests you can already
         see, and post comments as you. Tokens with write access can also create and edit issues — only
         where your project role allows it. Tokens never reach projects you are not a member of.

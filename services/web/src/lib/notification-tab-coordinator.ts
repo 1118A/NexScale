@@ -1,17 +1,17 @@
 /**
- * Coordinates toast/sound alerts across same-origin Boardupscale tabs.
+ * Coordinates toast/sound alerts across same-origin NexScale tabs.
  *
  * Every tab still updates its inbox/badge from the socket event.
  * Only one tab wins the alert claim so the user gets one toast+sound when
- * multiple Boardupscale tabs are open in the same browser profile.
+ * multiple NexScale tabs are open in the same browser profile.
  *
  * Uses localStorage for a synchronous cross-tab lock (BroadcastChannel alone
  * races when sockets deliver to all tabs at once).
  */
 
-const STORAGE_PREFIX = 'boardupscale:notif-alert:'
+const STORAGE_PREFIX = 'nexscale:notif-alert:'
 const CLAIM_TTL_MS = 10_000
-const CHANNEL_NAME = 'boardupscale:notification-alerts'
+const CHANNEL_NAME = 'nexscale:notification-alerts'
 
 type ClaimMessage = {
   type: 'claim'

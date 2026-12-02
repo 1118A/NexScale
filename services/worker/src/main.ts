@@ -13,7 +13,7 @@ import { createImportWorker } from './import/import.worker';
 import { createJiraMigrationWorker } from './migration/jira-migration.processor';
 
 async function main(): Promise<void> {
-  console.log('[Main] Boardupscale Worker starting up...');
+  console.log('[Main] NexScale Worker starting up...');
 
   // ── 1. PostgreSQL ──────────────────────────────────────────────────────────
   try {

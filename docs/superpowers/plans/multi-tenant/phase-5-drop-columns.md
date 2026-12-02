@@ -253,7 +253,7 @@ SELECT COUNT(*) FROM refresh_tokens r
 Run the drift audit one final time:
 
 ```bash
-curl -H "Authorization: Bearer $ADMIN_JWT" https://app.boardupscale.com/api/admin/audit/multi-tenant-drift
+curl -H "Authorization: Bearer $ADMIN_JWT" https://app.nexscale.com/api/admin/audit/multi-tenant-drift
 # totalDrift: 0
 ```
 

@@ -1,10 +1,10 @@
-Boardupscale Enterprise Licence
+NexScale Enterprise Licence
 ==============================
 
 Copyright (c) 2026 CodeUpscale. All rights reserved.
 
-This file describes the terms under which Boardupscale Enterprise Edition
-features are made available. The core Boardupscale application is licensed
+This file describes the terms under which NexScale Enterprise Edition
+features are made available. The core NexScale application is licensed
 separately under the GNU Affero General Public Licence v3.0 (see LICENSE).
 
 
@@ -27,10 +27,10 @@ valid commercial licence to use in production:
 OBTAINING A LICENCE
 -------------------
 
-To obtain a Boardupscale Enterprise licence, contact:
+To obtain a NexScale Enterprise licence, contact:
 
-  Email   : enterprise@boardupscale.com
-  Website : https://boardupscale.com/enterprise
+  Email   : enterprise@nexscale.com
+  Website : https://nexscale.com/enterprise
 
 Licences are issued per organisation and may be perpetual or subscription-
 based depending on the agreement.
@@ -39,7 +39,7 @@ based depending on the agreement.
 COMMUNITY EDITION
 -----------------
 
-If you do not hold an Enterprise licence, you may use Boardupscale under
+If you do not hold an Enterprise licence, you may use NexScale under
 the terms of the AGPL-3.0 (see LICENSE). All core project management
 features — including issue tracking, Scrum/Kanban boards, sprint
 management, time tracking, GitHub integration, webhooks, API access,

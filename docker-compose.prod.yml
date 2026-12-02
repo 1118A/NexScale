@@ -5,11 +5,11 @@ version: '3.9'
 
 services:
   web:
-    image: ghcr.io/codeupscale/boardupscale-web:${IMAGE_TAG:-main}
+    image: ghcr.io/1118a/nexscale-web:${IMAGE_TAG:-main}
     ports:
       - '3000:3000'
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     stop_grace_period: 15s
     healthcheck:
@@ -25,7 +25,7 @@ services:
           cpus: '0.25'
 
   api:
-    image: ghcr.io/codeupscale/boardupscale-api:${IMAGE_TAG:-main}
+    image: ghcr.io/1118a/nexscale-api:${IMAGE_TAG:-main}
     ports:
       - '4000:4000'
     environment:
@@ -67,7 +67,7 @@ services:
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
       - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY:-}
       - SAML_ENTRY_POINT=${SAML_ENTRY_POINT:-}
-      - SAML_ISSUER=${SAML_ISSUER:-boardupscale}
+      - SAML_ISSUER=${SAML_ISSUER:-nexscale}
       - SAML_CERT=${SAML_CERT:-}
       - SAML_CALLBACK_URL=${SAML_CALLBACK_URL:-}
       - GITHUB_APP_WEBHOOK_SECRET=${GITHUB_APP_WEBHOOK_SECRET:-}
@@ -79,7 +79,7 @@ services:
       minio:
         condition: service_started
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     stop_grace_period: 30s
     healthcheck:
@@ -95,7 +95,7 @@ services:
           cpus: '0.5'
 
   worker:
-    image: ghcr.io/codeupscale/boardupscale-worker:${IMAGE_TAG:-main}
+    image: ghcr.io/1118a/nexscale-worker:${IMAGE_TAG:-main}
     environment:
       - NODE_ENV=production
       - DATABASE_URL=${DATABASE_URL}
@@ -123,7 +123,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     stop_grace_period: 60s
     deploy:
@@ -141,7 +141,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U boardupscale']
@@ -154,7 +154,7 @@ services:
     volumes:
       - redis_data:/data
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
@@ -171,7 +171,7 @@ services:
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
     networks:
-      - boardupscale
+      - nexscale
     restart: always
     deploy:
       resources:
@@ -188,7 +188,7 @@ services:
     volumes:
       - minio_data:/data
     networks:
-      - boardupscale
+      - nexscale
     restart: always
 
   # Creates the MinIO bucket on first run then exits
@@ -204,7 +204,7 @@ services:
       exit 0;
       "
     networks:
-      - boardupscale
+      - nexscale
 
 volumes:
   postgres_data:
@@ -213,5 +213,5 @@ volumes:
   minio_data:
 
 networks:
-  boardupscale:
+  nexscale:
     driver: bridge

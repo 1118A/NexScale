@@ -22,7 +22,7 @@ const DEFAULT_JIRA_STATUSES = [
   { jira: 'Blocked', default: 'In Progress' },
 ]
 
-const BOARDUPSCALE_STATUSES = ['To Do', 'In Progress', 'Done', 'Cancelled']
+const NEXSCALE_STATUSES = ['To Do', 'In Progress', 'Done', 'Cancelled']
 
 const DEFAULT_JIRA_ROLES = [
   { jira: 'Project Lead', default: 'admin' },
@@ -30,7 +30,7 @@ const DEFAULT_JIRA_ROLES = [
   { jira: 'Viewer', default: 'viewer' },
 ]
 
-const BOARDUPSCALE_ROLES = ['admin', 'member', 'viewer']
+const NEXSCALE_ROLES = ['admin', 'member', 'viewer']
 
 interface ToggleProps {
   checked: boolean
@@ -94,7 +94,7 @@ export function ConfigureStep({ onNext, onBack }: ConfigureStepProps) {
           Configure Migration
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Map Jira statuses and roles to Boardupscale equivalents.
+          Map Jira statuses and roles to NexScale equivalents.
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export function ConfigureStep({ onNext, onBack }: ConfigureStepProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {BOARDUPSCALE_STATUSES.map((s) => (
+                    {NEXSCALE_STATUSES.map((s) => (
                       <SelectItem key={s} value={s}>
                         {s}
                       </SelectItem>
@@ -140,7 +140,7 @@ export function ConfigureStep({ onNext, onBack }: ConfigureStepProps) {
               checked={importComments}
               onChange={setImportComments}
               label="Import Comments"
-              description="Migrate all Jira issue comments into Boardupscale"
+              description="Migrate all Jira issue comments into NexScale"
             />
             <Toggle
               checked={importAttachments}
@@ -152,7 +152,7 @@ export function ConfigureStep({ onNext, onBack }: ConfigureStepProps) {
               checked={inviteMembers}
               onChange={setInviteMembers}
               label="Invite Members by Email"
-              description="Create user accounts for Jira users not already in Boardupscale"
+              description="Create user accounts for Jira users not already in NexScale"
             />
           </div>
         </CardContent>
@@ -176,7 +176,7 @@ export function ConfigureStep({ onNext, onBack }: ConfigureStepProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {BOARDUPSCALE_ROLES.map((r) => (
+                    {NEXSCALE_ROLES.map((r) => (
                       <SelectItem key={r} value={r}>
                         {r}
                       </SelectItem>

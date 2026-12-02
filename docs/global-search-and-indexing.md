@@ -6,7 +6,7 @@ Summary of work delivered for enterprise-grade global search, incremental indexi
 
 ## Overview
 
-Boardupscale now supports **org-wide and project-scoped search** across issues, projects, and members with strict RBAC. Search reads from **Elasticsearch** when available, with automatic **PostgreSQL fallback** (trigram indexes) on ES errors or when ES is not configured.
+NexScale now supports **org-wide and project-scoped search** across issues, projects, and members with strict RBAC. Search reads from **Elasticsearch** when available, with automatic **PostgreSQL fallback** (trigram indexes) on ES errors or when ES is not configured.
 
 **Reindex** (backfill / rebuild) is a separate background path: it does **not** run on every `GET /search` request and does not slow down live search.
 

@@ -626,7 +626,7 @@ function NotificationsTab() {
     <>
       <SectionHeader
         title="Notification Preferences"
-        description="Control how Boardupscale alerts you. You never get notified for your own actions."
+        description="Control how NexScale alerts you. You never get notified for your own actions."
       />
       <div className="space-y-3 max-w-lg">
         {rows.map((row) => (

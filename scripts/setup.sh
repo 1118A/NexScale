@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🚀 Setting up Boardupscale..."
+echo "🚀 Setting up NexScale..."
 
 # Check Docker
 if ! command -v docker &> /dev/null; then
@@ -35,7 +35,7 @@ docker compose exec -T minio mc alias set local http://localhost:9000 minioadmin
 docker compose exec minio sh -c "mc alias set local http://localhost:9000 minioadmin minioadmin && mc mb local/boardupscale --ignore-existing" 2>/dev/null || true
 
 echo ""
-echo "✅ Boardupscale is running!"
+echo "✅ NexScale is running!"
 echo ""
 echo "  🌐 App:       http://localhost"
 echo "  📖 API Docs:  http://localhost/api/docs"

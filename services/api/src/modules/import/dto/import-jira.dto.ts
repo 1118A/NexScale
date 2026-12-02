@@ -11,7 +11,7 @@ export class StartImportDto {
   @IsOptional()
   targetProjectId?: string;
 
-  @ApiProperty({ required: false, description: 'User mapping overrides: { jiraEmail: boardupscaleUserId }' })
+  @ApiProperty({ required: false, description: 'User mapping overrides: { jiraEmail: nexscaleUserId }' })
   @IsOptional()
   userMapping?: Record<string, string>;
 }

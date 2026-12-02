@@ -75,7 +75,7 @@ describe('McpController (HTTP)', () => {
       })
       .expect(200);
     expect(init.body).toEqual(expect.objectContaining({ jsonrpc: '2.0', id: 1 }));
-    expect(init.body.result.serverInfo.name).toBe('boardupscale');
+    expect(init.body.result.serverInfo.name).toBe('nexscale');
 
     const list = await rpc()
       .send({ jsonrpc: '2.0', id: 2, method: 'tools/list' })

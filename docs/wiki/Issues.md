@@ -1,6 +1,6 @@
 # Issues
 
-Issues are the core unit of work in Boardupscale. Every piece of work — from a large feature to a one-line bug fix — is tracked as an issue.
+Issues are the core unit of work in NexScale. Every piece of work — from a large feature to a one-line bug fix — is tracked as an issue.
 
 ---
 
