@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Input } from '@/components/ui/input'
+
+interface WipLimitSettingsProps {
+  currentLimit: number
+  onSave: (limit: number) => void
+  onClose: () => void
+}
+
+export function WipLimitSettings({ currentLimit, onSave, onClose }: WipLimitSettingsProps) {
+  const { t } = useTranslation()
+  const [value, setValue] = useState(currentLimit.toString())
+
+  const handleSave = () => {
+    const num = parseInt(value, 10)
+    onSave(isNaN(num) || num < 0 ? 0 : num)
+  }
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div className="fixed inset-0 z-10" onClick={onClose} />
+      <div className="relative z-20 mb-2 bg-card border border-border rounded-lg shadow-lg dark:shadow-black/40 p-3">
+        <div className="text-xs font-semibold text-foreground mb-2">
+          {t('board.wipLimit', 'WIP Limit')}
+        </div>
+        <p className="text-xs text-muted-foreground mb-2">
+          {t('board.wipLimitDesc', 'Set to 0 for no limit. Issues beyond the limit will trigger a warning.')}
+        </p>
+        <div className="flex items-center gap-2">
+          <Input
+            type="number"
+            min="0"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSave()
+              if (e.key === 'Escape') onClose()
+            }}
+            className="w-20"
+            autoFocus
+          />
+          <button
+            onClick={handleSave}
+            className="px-3 py-1.5 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+          >
+            {t('common.save', 'Save')}
+          </button>
+          <button
+            onClick={onClose}
+            className="px-3 py-1.5 text-sm text-muted-foreground border border-border rounded-md hover:bg-accent transition-colors"
+          >
+            {t('common.cancel', 'Cancel')}
+          </button>
+        </div>
+      </div>
+    </>
+  )
+}
