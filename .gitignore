@@ -4,8 +4,11 @@ node_modules/
 .pnp.js
 
 # ── Environment — never commit secrets ────────────────────────────────────────
+.env
+.env.*
 !.env.example
 !.env.production.example
+!.env.vps.example
 
 # ── Build output ──────────────────────────────────────────────────────────────
 dist/

@@ -1,0 +1,17 @@
+# Netlify configuration for the NexScale web SPA.
+# The repository is a monorepo, so the frontend lives in services/web —
+# building from the repo root fails with "Could not read package.json".
+
+[build]
+  base = "services/web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback: React Router handles client-side routes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -39,13 +39,19 @@ services:
       - MINIO_USE_SSL=false
       - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
       - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
-      - MINIO_BUCKET=boardupscale
+      - MINIO_BUCKET=${MINIO_BUCKET:-boardupscale}
+      - S3_PUBLIC_ENDPOINT=${S3_PUBLIC_ENDPOINT:-}
+      - S3_FORCE_PATH_STYLE=${S3_FORCE_PATH_STYLE:-true}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
       - JWT_SECRET=${JWT_SECRET:-change-in-production}
-      - JWT_EXPIRY=15m
-      - JWT_REFRESH_EXPIRY=7d
-      - SMTP_HOST=mailhog
-      - SMTP_PORT=1025
-      - SMTP_FROM=noreply@nexscale.local
+      - JWT_EXPIRY=${JWT_EXPIRY:-15m}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-}
+      - JWT_REFRESH_EXPIRY=${JWT_REFRESH_EXPIRY:-7d}
+      - SMTP_HOST=${SMTP_HOST:-mailhog}
+      - SMTP_PORT=${SMTP_PORT:-1025}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-noreply@nexscale.local}
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8091}
       - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:8091}
       - PORT=4000
@@ -60,9 +66,15 @@ services:
       - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY:-}
       - GITHUB_CLIENT_ID=${GITHUB_CLIENT_ID:-}
       - GITHUB_CLIENT_SECRET=${GITHUB_CLIENT_SECRET:-}
+      - GITHUB_CALLBACK_URL=${GITHUB_CALLBACK_URL:-}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+      - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL:-}
       - GITHUB_APP_WEBHOOK_SECRET=${GITHUB_APP_WEBHOOK_SECRET:-}
+      - ATLASSIAN_CLIENT_ID=${ATLASSIAN_CLIENT_ID:-}
+      - ATLASSIAN_CLIENT_SECRET=${ATLASSIAN_CLIENT_SECRET:-}
+      - ATLASSIAN_CALLBACK_URL=${ATLASSIAN_CALLBACK_URL:-}
+      - ATLASSIAN_FRONTEND_REDIRECT_URL=${ATLASSIAN_FRONTEND_REDIRECT_URL:-}
       - SAML_ENTRY_POINT=${SAML_ENTRY_POINT:-}
       - SAML_ISSUER=${SAML_ISSUER:-nexscale}
       - SAML_CERT=${SAML_CERT:-}
@@ -94,10 +106,12 @@ services:
       - MINIO_USE_SSL=false
       - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
       - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
-      - MINIO_BUCKET=boardupscale
-      - SMTP_HOST=mailhog
-      - SMTP_PORT=1025
-      - SMTP_FROM=noreply@nexscale.local
+      - MINIO_BUCKET=${MINIO_BUCKET:-boardupscale}
+      - SMTP_HOST=${SMTP_HOST:-mailhog}
+      - SMTP_PORT=${SMTP_PORT:-1025}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-noreply@nexscale.local}
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8091}
       - AI_ENABLED=${AI_ENABLED:-false}
       - AI_PROVIDER=${AI_PROVIDER:-openai}
@@ -121,7 +135,7 @@ services:
     environment:
       - POSTGRES_DB=boardupscale
       - POSTGRES_USER=boardupscale
-      - POSTGRES_PASSWORD=boardupscale
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-boardupscale}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
