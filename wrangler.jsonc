@@ -1,4 +1,5 @@
 {
+  // Deployed via Cloudflare Workers Builds as a static-assets Worker.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nexscale",
   "compatibility_date": "2026-12-03",
