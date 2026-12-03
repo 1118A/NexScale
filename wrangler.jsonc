@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nexscale-web",
+  "name": "nexscale",
   "compatibility_date": "2026-12-03",
   "assets": {
     "directory": "./services/web/dist",
