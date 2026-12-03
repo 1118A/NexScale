@@ -8,7 +8,7 @@ interface LogoProps {
 
 const sizes = {
   xs: { icon: 20, text: 'text-sm',  gap: 'gap-1.5' },
-  sm: { icon: 28, text: 'text-base', gap: 'gap-2' },
+  sm: { icon: 32, text: 'text-lg', gap: 'gap-2' },
   md: { icon: 36, text: 'text-xl',  gap: 'gap-2.5' },
   lg: { icon: 48, text: 'text-2xl', gap: 'gap-3' },
   xl: { icon: 64, text: 'text-3xl', gap: 'gap-4' },

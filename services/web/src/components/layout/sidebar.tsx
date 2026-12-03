@@ -177,7 +177,7 @@ export function Sidebar() {
         isSidebarOpen ? 'justify-center' : 'justify-center',
       )}>
         <Logo
-          size="sm"
+          size="md"
           variant={isSidebarOpen ? 'full' : 'icon'}
         />
       </div>
