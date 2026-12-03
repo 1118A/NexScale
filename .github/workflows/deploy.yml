@@ -1,16 +1,13 @@
 name: Deploy
 
 on:
-  # Auto-deploy is disabled until a deploy target (SSH server) exists.
-  # To re-enable: add SSH_HOST / SSH_USER / SSH_PRIVATE_KEY (and optionally
-  # SSH_PORT) under Settings -> Secrets and variables -> Actions, then restore
-  # the workflow_run trigger below.
-  #
-  #   workflow_run:
-  #     workflows: [CI]
-  #     types: [completed]
-  #     branches: [main]
-  #
+  # Publish images after CI passes on main. The SSH deploy job below is
+  # disabled (if: false) until a server and SSH_* secrets exist.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
   # Manual trigger — use for rollbacks or forcing a redeploy without a code push
   workflow_dispatch:
     inputs:
@@ -89,14 +86,16 @@ jobs:
       contents: read
       packages: read
 
-    # Run when:
-    #   - automatic: build succeeded (workflow_run path)
-    #   - manual: workflow_dispatch (build job was skipped, use supplied tag)
-    if: |
-      always() && (
-        (github.event_name == 'workflow_run' && needs.build-and-push.result == 'success') ||
-        github.event_name == 'workflow_dispatch'
-      )
+    # Deploy is intentionally disabled: no VPS/SSH server is available.
+    # build-and-push above still builds and pushes all three images to GHCR.
+    # To re-enable, restore the original condition documented below and add the
+    # SSH_HOST / SSH_USER / SSH_PRIVATE_KEY secrets.
+    #
+    #   always() && (
+    #     (github.event_name == 'workflow_run' && needs.build-and-push.result == 'success') ||
+    #     github.event_name == 'workflow_dispatch'
+    #   )
+    if: false
 
     # Adds a required-approval gate + deployment tracking in the GitHub UI.
     # Create an environment called "production" in repo Settings → Environments.
