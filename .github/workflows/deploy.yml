@@ -1,12 +1,16 @@
 name: Deploy
 
 on:
-  # Auto-deploy to production after CI passes on main
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
-
+  # Auto-deploy is disabled until a deploy target (SSH server) exists.
+  # To re-enable: add SSH_HOST / SSH_USER / SSH_PRIVATE_KEY (and optionally
+  # SSH_PORT) under Settings -> Secrets and variables -> Actions, then restore
+  # the workflow_run trigger below.
+  #
+  #   workflow_run:
+  #     workflows: [CI]
+  #     types: [completed]
+  #     branches: [main]
+  #
   # Manual trigger — use for rollbacks or forcing a redeploy without a code push
   workflow_dispatch:
     inputs:
