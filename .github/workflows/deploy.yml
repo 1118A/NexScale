@@ -26,7 +26,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/nexscale
+  IMAGE_PREFIX: ghcr.io/1118a/nexscale
 
 jobs:
   # ── 1. Build & push Docker images ─────────────────────────────────────────
@@ -124,7 +124,7 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
           IMAGE_TAG: ${{ steps.tag.outputs.value }}
-          IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/nexscale
+          IMAGE_PREFIX: ghcr.io/1118a/nexscale
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
