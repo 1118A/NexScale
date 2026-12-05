@@ -6,6 +6,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { BullModule } from '@nestjs/bullmq';
 import { join } from 'path';
 import configuration from './config/configuration';
+import { redisOptionsFromUrl } from './common/redis/redis-options.util';
 
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
@@ -158,9 +159,19 @@ import { SearchReindexJob } from './modules/search/entities/search-reindex-job.e
         ],
         synchronize: false,
         logging: configService.get<string>('app.nodeEnv') === 'development',
-        ssl: configService.get<string>('app.nodeEnv') === 'production'
-          ? { rejectUnauthorized: false }
-          : false,
+        // Neon and other managed Postgres require TLS. Enable it for production,
+        // an explicit `sslmode=…` in DATABASE_URL, or DB_SSL=true. Local Docker
+        // connections keep working without TLS, exactly as before.
+        ssl: (() => {
+          const url = configService.get<string>('database.url') || '';
+          const isProduction =
+            configService.get<string>('app.nodeEnv') === 'production';
+          const requiresSsl =
+            isProduction ||
+            process.env.DB_SSL === 'true' ||
+            /[?&]sslmode=(require|verify-ca|verify-full|no-verify)\b/.test(url);
+          return requiresSsl ? { rejectUnauthorized: false } : false;
+        })(),
       }),
       inject: [ConfigService],
     }),
@@ -178,15 +189,9 @@ import { SearchReindexJob } from './modules/search/entities/search-reindex-job.e
         const redisUrl = configService.get<string>('redis.url');
         if (redisUrl) {
           try {
-            const url = new URL(redisUrl);
-            const connection: Record<string, unknown> = {
-              host: url.hostname,
-              port: parseInt(url.port, 10) || 6379,
-            };
-            if (url.password) {
-              connection.password = decodeURIComponent(url.password);
-            }
-            return { connection };
+            // Handles `rediss://` (TLS + ACL user, e.g. Upstash) as well as
+            // plain `redis://` for the local Docker service.
+            return { connection: redisOptionsFromUrl(redisUrl) };
           } catch {
             // fall through to host/port
           }

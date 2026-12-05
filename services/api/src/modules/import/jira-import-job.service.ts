@@ -12,6 +12,7 @@ import IORedis from 'ioredis';
 import { ConfigService } from '@nestjs/config';
 import { JiraImportJob, ImportJobStatus } from './entities/jira-import-job.entity';
 import { StartApiImportDto } from './dto/jira-connection.dto';
+import { redisOptionsFromUrl } from '../../common/redis/redis-options.util';
 
 export interface ImportProgressStatus {
   status: ImportJobStatus;
@@ -55,11 +56,8 @@ export class JiraImportJobService {
       const redisUrl = this.configService.get<string>('redis.url');
       if (redisUrl) {
         try {
-          const url = new URL(redisUrl);
           this.redisClient = new IORedis({
-            host: url.hostname,
-            port: parseInt(url.port, 10) || 6379,
-            password: url.password ? decodeURIComponent(url.password) : undefined,
+            ...redisOptionsFromUrl(redisUrl),
             maxRetriesPerRequest: 3,
           });
           return;

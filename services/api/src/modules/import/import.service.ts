@@ -13,6 +13,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { JiraMapperService, JiraExport, ImportPreview } from './jira-mapper.service';
 import { StartImportDto } from './dto/import-jira.dto';
 import IORedis from 'ioredis';
+import { redisOptionsFromUrl } from '../../common/redis/redis-options.util';
 
 export interface ImportStatus {
   status: 'pending' | 'processing' | 'completed' | 'failed';
@@ -54,11 +55,8 @@ export class ImportService {
       const redisUrl = this.configService.get<string>('redis.url');
       if (redisUrl) {
         try {
-          const url = new URL(redisUrl);
           this.redisClient = new IORedis({
-            host: url.hostname,
-            port: parseInt(url.port, 10) || 6379,
-            password: url.password ? decodeURIComponent(url.password) : undefined,
+            ...redisOptionsFromUrl(redisUrl),
             maxRetriesPerRequest: 3,
           });
         } catch {
