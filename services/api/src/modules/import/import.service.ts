@@ -71,6 +71,11 @@ export class ImportService {
           maxRetriesPerRequest: 3,
         });
       }
+
+      // Never let a connection reset surface as an unhandled ioredis error.
+      this.redisClient.on('error', (err: Error) => {
+        this.logger.warn(`Import status Redis error: ${err.message}`);
+      });
     } catch (err: any) {
       this.logger.warn(`Failed to initialize Redis client for import status: ${err.message}`);
     }

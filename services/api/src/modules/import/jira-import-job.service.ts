@@ -60,16 +60,22 @@ export class JiraImportJobService {
             ...redisOptionsFromUrl(redisUrl),
             maxRetriesPerRequest: 3,
           });
-          return;
         } catch {
           // fall through
         }
       }
 
-      this.redisClient = new IORedis({
-        host: this.configService.get<string>('redis.host') || 'localhost',
-        port: this.configService.get<number>('redis.port') || 6379,
-        maxRetriesPerRequest: 3,
+      if (!this.redisClient) {
+        this.redisClient = new IORedis({
+          host: this.configService.get<string>('redis.host') || 'localhost',
+          port: this.configService.get<number>('redis.port') || 6379,
+          maxRetriesPerRequest: 3,
+        });
+      }
+
+      // Never let a connection reset surface as an unhandled ioredis error.
+      this.redisClient.on('error', (err: Error) => {
+        this.logger.warn(`Jira import status Redis error: ${err.message}`);
       });
     } catch (err: any) {
       this.logger.warn(`Redis init failed (status tracking degraded): ${err.message}`);
